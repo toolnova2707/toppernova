@@ -117,6 +117,14 @@ label{font-size:13px;color:#c6cbe0}
   background:#111a31;border:1px solid #343e60;
   border-radius:14px;padding:20px;margin:15px 0;
 }
+.qr-wrap{
+  text-align:center;margin:25px auto 10px;
+}
+.qr-image{
+  display:block;width:220px;max-width:100%;height:auto;
+  margin:15px auto 10px;
+  padding:12px;background:#fff;border-radius:14px;
+}
 table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
 td,th{padding:11px;border-bottom:1px solid #303958;text-align:left;overflow-wrap:anywhere}
 th{color:#c4b5fd}
@@ -290,16 +298,36 @@ footer{text-align:center;color:#8992ad;padding:35px}
       <div class="subject">📝 Hindi</div>
     </div>
 
+    <!-- PAYMENT WITH QR -->
     <div id="payment" class="dashSection hidden">
       <h2>💳 Class 10 Batch Payment</h2>
+
       <div class="payment-box">
         <h3>Class 10 Complete Batch</h3>
         <div class="price">₹299</div>
-        <p class="muted">Pay using your UPI app. After payment, submit your UTR number for manual verification.</p>
-        <p style="margin-top:16px">UPI ID: <strong id="upiDisplay">Add UPI ID in code</strong></p>
+
+        <p class="muted">
+          Pay using your UPI app or scan the QR code below.
+          After payment, submit your UTR number for manual verification.
+        </p>
+
+        <p style="margin-top:16px">
+          UPI ID: <strong id="upiDisplay">Add UPI ID in code</strong>
+        </p>
+
         <button class="btn small" onclick="copyUPI()">Copy UPI ID</button>
         <br>
         <button class="btn" onclick="openUPI()">Pay ₹299 using UPI App</button>
+
+        <div class="qr-wrap">
+          <h3>📷 Scan & Pay ₹299</h3>
+          <img
+            class="qr-image"
+            src="qr_name_hidden.jpg.jpeg"
+            alt="TopperNova Payment QR"
+          >
+          <p class="muted">Scan this QR code using your UPI app.</p>
+        </div>
       </div>
 
       <div class="payment-box">
@@ -336,7 +364,7 @@ footer{text-align:center;color:#8992ad;padding:35px}
 const SUPABASE_URL = "https://dmfxmoyehkwrumzdorzr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_IDL2wnMXsVPER-OO2VEyQQ_hlyMyL2K";
 
-/* Paste your own UPI ID between the quotation marks below. */
+/* Your UPI ID */
 const PAYMENT_UPI_ID = "saurav2707@fam";
 const PAYMENT_NAME = "TopperNova";
 
