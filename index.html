@@ -3,51 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TopperNova - Class 10 Learning</title>
+<title>TopperNova | Class 10 Learning Platform</title>
+<meta name="description" content="TopperNova Class 10 complete learning batch with video lectures and study resources.">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#080d1c;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#101a32}
-.logo{font-size:25px;font-weight:bold;color:#60a5fa}
-nav a{color:white;text-decoration:none;margin-left:18px}
-.hero{text-align:center;padding:85px 20px;background:linear-gradient(135deg,#101a32,#172e58)}
-.hero h1{font-size:44px;margin:10px}
-.hero p{color:#cbd5e1;font-size:18px}
-.btn{display:inline-block;background:#3b82f6;color:white;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:45px 7%;text-align:center}
-.course{max-width:450px;margin:20px auto;background:#121e38;padding:28px;border-radius:18px;border:1px solid #263c66}
-.price{font-size:35px;color:#60a5fa;font-weight:bold}
-footer{text-align:center;padding:25px;color:#94a3b8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#070b18;color:#fff}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#0d152a;border-bottom:1px solid #202d4b}
+.logo{font-size:27px;font-weight:800;color:#60a5fa}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at top,#19386d,#0a1022 65%)}
+.tag{color:#60a5fa;font-size:13px;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:48px;margin:20px 0}
+.hero h1 span{color:#60a5fa}
+.hero p{color:#bdc9dc;line-height:1.7;max-width:550px;margin:auto}
+.btn{display:inline-block;margin-top:25px;padding:15px 30px;background:#3b82f6;color:white;text-decoration:none;border-radius:10px;font-weight:bold}
+section{padding:65px 7%;text-align:center}
+.heading{font-size:30px;margin-bottom:12px}
+.sub{color:#9eabc3;margin-bottom:35px}
+.course{max-width:500px;margin:auto;padding:32px;background:linear-gradient(145deg,#142342,#0e172d);border:1px solid #29436e;border-radius:20px;text-align:left}
+.course h3{font-size:24px;margin-bottom:12px}
+.course p{color:#b6c4da;line-height:1.7}
+.price{font-size:40px;color:#60a5fa;font-weight:bold;margin:20px 0}
+.features{margin-top:20px;line-height:2;color:#d8e2f2}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px}
+.subject{background:#121e38;padding:22px;border:1px solid #263a5e;border-radius:13px}
+.subject h3{font-size:17px}
+.about{color:#bac8dc;line-height:1.8;max-width:650px;margin:auto}
+footer{text-align:center;padding:30px;background:#0d152a;color:#8998b2}
+@media(max-width:600px){
+.hero h1{font-size:35px}
+nav a{margin-left:10px;font-size:12px}
+.logo{font-size:22px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div class="logo">TopperNova</div>
-<nav><a href="#course">Course</a><a href="#about">About</a></nav>
+<div class="logo">TopperNova.</div>
+<nav>
+<a href="#course">Course</a>
+<a href="#subjects">Subjects</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
 <div class="hero">
-<h1>Learn Today. Lead Tomorrow.</h1>
-<p>Your journey to becoming a topper starts here.</p>
-<a href="#course" class="btn">Explore Course</a>
+<div class="tag">WELCOME TO TOPPERNOVA</div>
+<h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
+<p>Your Class 10 journey starts here. Learn with structured video lectures and study resources.</p>
+<a href="#course" class="btn">Explore Course →</a>
 </div>
 
 <section id="course">
-<h2>Our Course</h2>
+<h2 class="heading">Our Premium Course</h2>
+<p class="sub">Everything you need for Class 10 learning.</p>
 <div class="course">
-<h2>Class 10 Complete Batch</h2>
-<p>Learn with structured video lessons.</p>
+<h3>Class 10 Complete Batch</h3>
+<p>Complete learning program with video lectures and study resources.</p>
 <div class="price">₹299</div>
-<p>One-time course price</p>
-<a href="#course" class="btn">Coming Soon</a>
+<p>One-time payment · Permanent access planned</p>
+<div class="features">
+✓ Video lectures<br>
+✓ Subject-wise learning<br>
+✓ Study resources<br>
+✓ Learn at your own pace
+</div>
+<a href="#course" class="btn">Enrollment Opening Soon</a>
+</div>
+</section>
+
+<section id="subjects">
+<h2 class="heading">Subjects We Cover</h2>
+<p class="sub">Learn all major Class 10 subjects.</p>
+<div class="subjects">
+<div class="subject"><h3>📐 Maths</h3></div>
+<div class="subject"><h3>🔬 Science</h3></div>
+<div class="subject"><h3>🌍 SST</h3></div>
+<div class="subject"><h3>📖 English</h3></div>
+<div class="subject"><h3>✍️ Hindi</h3></div>
 </div>
 </section>
 
 <section id="about">
-<h2>About TopperNova</h2>
-<p>A learning platform built to help students study better.</p>
+<h2 class="heading">About TopperNova</h2>
+<p class="about">TopperNova is a learning platform designed to make Class 10 studies simple and accessible. Our goal is to help students learn with confidence.</p>
 </section>
 
-<footer>© 2026 TopperNova. All rights reserved.</footer>
+<footer>
+© 2026 TopperNova. All rights reserved.
+</footer>
 </body>
 </html>
