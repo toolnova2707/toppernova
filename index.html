@@ -4,741 +4,934 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TopperNova - Class 10 Learning</title>
-<meta name="description" content="TopperNova Class 10 learning platform.">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Arial,sans-serif;
-  background:#070b18;color:#f5f5ff;
-  min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-header{
-  height:70px;padding:0 6%;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid #222943;
-  background:#0b1022;
-}
-.logo{font-size:24px;font-weight:800;color:#a78bfa}
-.logo span{color:white}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#a78bfa}
-.container{width:90%;max-width:1100px;margin:auto}
-.hero{padding:85px 0 65px;text-align:center}
-.hero h1{font-size:48px;line-height:1.15;margin-bottom:18px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#aeb6d0;max-width:650px;margin:auto;line-height:1.7}
-.btn{
-  border:0;border-radius:10px;padding:13px 20px;
-  background:linear-gradient(135deg,#7c3aed,#9333ea);
-  color:white;font-weight:700;margin-top:20px;
-}
-.btn:hover{opacity:.9}
-.btn.secondary{background:#252b43;border:1px solid #454d6b}
-.btn.danger{background:#a83252}
-.btn.small{padding:9px 13px;margin:4px;font-size:13px}
-section{padding:35px 0}
-.section-title{text-align:center;font-size:28px;margin-bottom:25px}
-.cards{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.card{
-  background:#10172c;border:1px solid #252e4c;
-  border-radius:16px;padding:23px;
-}
-.card h3{margin-bottom:12px}
-.card p{color:#aeb6d0;line-height:1.6;font-size:14px}
-.price{font-size:30px;color:#c4b5fd;font-weight:800;margin:15px 0}
-.auth-wrap{
-  min-height:calc(100vh - 70px);display:flex;
-  justify-content:center;align-items:center;padding:30px 15px;
-}
-.auth-box{
-  width:100%;max-width:420px;background:#10172c;
-  border:1px solid #303958;border-radius:18px;padding:30px;
-}
-.auth-box h2{text-align:center;margin-bottom:22px}
-input{
-  width:100%;padding:13px;margin:8px 0 14px;
-  border-radius:9px;border:1px solid #39435f;
-  background:#080e20;color:white;outline:none;
-}
-input:focus{border-color:#a78bfa}
-label{font-size:13px;color:#c6cbe0}
-.auth-box .btn{width:100%}
-.link{
-  color:#b9a1ff;cursor:pointer;text-decoration:underline;
-  font-size:14px;display:inline-block;margin-top:14px;
-}
-.message{font-size:14px;margin:12px 0;line-height:1.5}
-.muted{color:#aeb6d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#070b18;color:#f5f5ff;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:text;-webkit-user-select:text}
+button{cursor:pointer;font:inherit}
 .hidden{display:none!important}
-
-/* Dashboard */
-#dashboard{min-height:100vh;display:flex}
-.sidebar{
-  width:245px;flex-shrink:0;background:#0b1022;
-  border-right:1px solid #252e4c;padding:25px 16px;
-}
-.sidebar .logo{margin:5px 10px 35px}
-.side-btn{
-  display:block;width:100%;text-align:left;
-  border:0;background:transparent;color:#c5cbe0;
-  padding:14px 13px;border-radius:9px;margin:5px 0;
-}
-.side-btn:hover,.side-btn.active{background:#292044;color:#c4b5fd}
-.main{flex:1;padding:32px;min-width:0}
-.welcome{
-  background:linear-gradient(120deg,#21183c,#111a34);
-  border:1px solid #3a315d;border-radius:16px;padding:25px;
-  margin-bottom:25px;
-}
-.welcome h1{font-size:27px;margin-bottom:10px}
-.stat{
-  background:#10172c;border:1px solid #252e4c;
-  padding:20px;border-radius:13px;margin-bottom:18px;
-}
+header{background:#0b1022;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29314d;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+.container{width:90%;max-width:1100px;margin:auto}
+.hero{text-align:center;padding:80px 10px}
+.hero h1{font-size:45px;margin-bottom:18px;line-height:1.2}
+.purple{color:#a78bfa}
+.hero p,.muted{color:#aeb6d0;line-height:1.7}
+.btn{padding:12px 18px;border-radius:9px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:white;font-weight:bold;margin:8px 4px;border:0;display:inline-block;text-decoration:none}
+.btn.green{background:#168b51}
+.btn.red{background:#a83252}
+.btn.gray{background:#303957}
+.btn.small{padding:9px 12px;font-size:13px}
+section{padding:35px 0}
+h2{margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card,.panel{background:#10172c;border:1px solid #303958;border-radius:15px;padding:22px;margin:14px 0}
+.card p{color:#aeb6d0;line-height:1.6}
+.price{font-size:30px;color:#c4b5fd;font-weight:bold;margin:14px 0}
+.auth{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.authbox{width:100%;max-width:420px;background:#10172c;border:1px solid #303958;border-radius:16px;padding:28px}
+input{width:100%;padding:13px;background:#080e20;border:1px solid #39435f;color:white;border-radius:8px;margin:8px 0 14px}
+label{font-size:13px;color:#c6cbe0}
+.authbox .btn{width:100%}
+.link{color:#b9a1ff;text-decoration:underline;cursor:pointer;display:inline-block;margin:10px 0}
+.message{font-size:14px;margin:12px 0;line-height:1.5}
+#loading{position:fixed;inset:0;background:#070b18;z-index:9999;display:flex;align-items:center;justify-content:center;color:#c4b5fd;font-size:19px}
+.spinner{height:32px;width:32px;border:4px solid #303958;border-top-color:#a78bfa;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#dashboard{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#0b1022;padding:22px 14px;border-right:1px solid #303958;flex-shrink:0}
+.sidebar .logo{margin:5px 8px 30px}
+.sidebtn{display:block;width:100%;text-align:left;background:transparent;color:#ddd;padding:13px;border-radius:8px;margin:5px 0;border:0}
+.sidebtn:hover,.sidebtn.active{background:#292044;color:#c4b5fd}
+.main{padding:28px;flex:1;min-width:0}
+.welcome{background:linear-gradient(120deg,#21183c,#111a34);padding:24px;border:1px solid #3a315d;border-radius:15px;margin-bottom:22px}
+.stat{background:#10172c;border:1px solid #303958;border-radius:10px;padding:17px;margin:12px 0;overflow-wrap:anywhere}
 .stat strong{color:#c4b5fd}
-.subject{
-  padding:15px;background:#151d35;border:1px solid #2a3555;
-  border-radius:10px;margin:8px 0;
-}
-.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .status{font-weight:bold;color:#facc15}
-.status.approved{color:#4ade80}
-.status.rejected{color:#fb7185}
-.payment-box{
-  background:#111a31;border:1px solid #343e60;
-  border-radius:14px;padding:20px;margin:15px 0;
-}
-.qr-wrap{
-  text-align:center;margin:25px auto 10px;
-}
-.qr-image{
-  display:block;width:220px;max-width:100%;height:auto;
-  margin:15px auto 10px;
-  padding:12px;background:#fff;border-radius:14px;
-}
-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
-td,th{padding:11px;border-bottom:1px solid #303958;text-align:left;overflow-wrap:anywhere}
+.approved{color:#4ade80}
+.rejected,.revoked{color:#fb7185}
+.qr{width:220px;max-width:100%;background:white;padding:10px;border-radius:12px;display:block;margin:18px auto}
+.center{text-align:center}
+.tablewrap{overflow-x:auto}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+td,th{padding:11px;border-bottom:1px solid #303958;text-align:left;vertical-align:middle}
 th{color:#c4b5fd}
-footer{text-align:center;color:#8992ad;padding:35px}
+.subject{background:#151d35;padding:15px;border-radius:9px;margin:10px 0}
+.contact{background:#10172c;border:1px solid #303958;border-radius:15px;padding:25px;text-align:center}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#20c767;color:white;text-decoration:none;padding:14px 18px;border-radius:30px;font-weight:bold;z-index:100}
+footer{text-align:center;padding:30px;color:#8992ad}
 @media(max-width:700px){
-  header{padding:0 4%}
-  nav{gap:10px}
-  nav a{font-size:12px}
-  .hero h1{font-size:35px}
-  #dashboard{display:block}
-  .sidebar{width:100%;padding:12px}
-  .sidebar .logo{margin:5px 8px 10px}
-  .side-btn{display:inline-block;width:auto;padding:10px}
-  .main{padding:18px}
-  table{font-size:11px}
+ #dashboard{display:block}
+ .sidebar{width:100%;padding:12px}
+ .sidebar .logo{margin:5px 8px 12px}
+ .sidebtn{display:inline-block;width:auto;padding:10px}
+ .main{padding:16px}
+ .hero h1{font-size:35px}
 }
 </style>
 </head>
 
 <body>
 
-<header id="siteHeader">
-  <div class="logo">Topper<span>Nova</span></div>
-  <nav>
-    <a href="#courses">Courses</a>
-    <a href="#subjects">Subjects</a>
-    <a href="#about">About</a>
-    <a href="#" onclick="showAuth('login');return false">Account</a>
-  </nav>
+<div id="loading">
+ <div class="center">
+  <div class="spinner"></div>
+  Loading TopperNova...
+ </div>
+</div>
+
+<header id="siteHeader" class="hidden">
+ <div class="logo">Topper<span>Nova</span></div>
+ <nav>
+  <a href="#courses">Courses</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#" onclick="showAuth('login');return false">Account</a>
+ </nav>
 </header>
 
-<div id="home">
-  <div class="hero container">
-    <h1>Learn Better.<br><span>Score Higher.</span></h1>
-    <p>Welcome to TopperNova – your Class 10 learning platform. Learn concepts, practise questions and prepare with confidence.</p>
-    <button class="btn" onclick="showAuth('signup')">Get Started →</button>
+<div id="home" class="hidden">
+ <div class="hero container">
+  <h1>Learn Better.<br><span class="purple">Score Higher.</span></h1>
+  <p>Welcome to TopperNova – your Class 10 learning platform. Learn concepts, practise questions and prepare with confidence.</p>
+  <button class="btn" onclick="showAuth('signup')">Get Started →</button>
+ </div>
+
+ <section id="courses" class="container">
+  <h2 class="center">Our Course</h2>
+  <div class="cards">
+   <div class="card">
+    <h3>📚 Class 10 Complete Batch</h3>
+    <p>Study material and learning content for Class 10 students.</p>
+    <div class="price">₹299</div>
+    <button class="btn" onclick="showAuth('signup')">Join Now</button>
+   </div>
   </div>
+ </section>
 
-  <section id="courses" class="container">
-    <h2 class="section-title">Our Course</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>📚 Class 10 Complete Batch</h3>
-        <p>Study material and learning content for Class 10 students.</p>
-        <div class="price">₹299</div>
-        <button class="btn" onclick="showAuth('signup')">Join Now</button>
-      </div>
-    </div>
-  </section>
+ <section id="subjects" class="container">
+  <h2 class="center">Subjects</h2>
+  <div class="cards">
+   <div class="card"><h3>📐 Mathematics</h3><p>Concepts and practice.</p></div>
+   <div class="card"><h3>🔬 Science</h3><p>Physics, Chemistry and Biology.</p></div>
+   <div class="card"><h3>🌍 Social Science</h3><p>History, Geography, Civics and Economics.</p></div>
+   <div class="card"><h3>📖 English</h3><p>Literature and grammar.</p></div>
+   <div class="card"><h3>📝 Hindi</h3><p>Literature and language.</p></div>
+  </div>
+ </section>
 
-  <section id="subjects" class="container">
-    <h2 class="section-title">Subjects</h2>
-    <div class="cards">
-      <div class="card"><h3>📐 Mathematics</h3><p>Concepts and practice.</p></div>
-      <div class="card"><h3>🔬 Science</h3><p>Physics, Chemistry and Biology.</p></div>
-      <div class="card"><h3>🌍 Social Science</h3><p>History, Geography, Civics and Economics.</p></div>
-      <div class="card"><h3>📖 English</h3><p>Literature and grammar.</p></div>
-      <div class="card"><h3>📝 Hindi</h3><p>Literature and language.</p></div>
-    </div>
-  </section>
+ <section id="about" class="container">
+  <h2 class="center">About TopperNova</h2>
+  <div class="card">
+   <p>TopperNova is a learning platform designed to help Class 10 students study in a simple and organised way.</p>
+  </div>
+ </section>
 
-  <section id="about" class="container">
-    <h2 class="section-title">About TopperNova</h2>
-    <div class="card">
-      <p>TopperNova is a learning platform designed to help Class 10 students study in a simple and organised way.</p>
-    </div>
-  </section>
-  <footer>© 2026 TopperNova. All rights reserved.</footer>
+ <section id="contact" class="container">
+  <h2 class="center">Contact Us</h2>
+  <div class="contact">
+   <h3>Need Help? 💬</h3>
+   <p class="muted">If you have any problem with your account, payment or course, contact our support team on WhatsApp.</p>
+   <a class="btn" href="https://wa.me/919811678375?text=Hello%20TopperNova%2C%20I%20need%20help." target="_blank" rel="noopener">Chat with Us</a>
+  </div>
+ </section>
+ <footer>© 2026 TopperNova. All rights reserved.</footer>
 </div>
 
-<!-- AUTH -->
-<div id="auth" class="auth-wrap hidden">
-  <div class="auth-box">
-    <h2 id="authTitle">Student Login</h2>
+<a id="whatsappFloat" class="whatsapp hidden" href="https://wa.me/919811678375?text=Hello%20TopperNova%2C%20I%20need%20help." target="_blank" rel="noopener">💬 Chat with Us</a>
 
-    <div id="signupFields" class="hidden">
-      <label>Full Name</label>
-      <input id="fullName" placeholder="Enter your full name" autocomplete="name">
-    </div>
+<div id="auth" class="auth hidden">
+ <div class="authbox">
+  <h2 id="authTitle">Student Login</h2>
 
-    <label>Email Address</label>
-    <input id="email" type="email" placeholder="Enter your Gmail" autocomplete="email">
-
-    <label>Password</label>
-    <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
-
-    <div id="confirmWrap" class="hidden">
-      <label>Confirm Password</label>
-      <input id="confirmPassword" type="password" placeholder="Confirm password">
-    </div>
-
-    <button class="btn" id="authButton" onclick="submitAuth()">Login</button>
-    <p id="authMessage" class="message"></p>
-
-    <div id="loginLinks">
-      <span class="link" onclick="showAuth('forgot')">Forgot Password?</span>
-      <br><span class="link" onclick="showAuth('signup')">Create Student Account</span>
-    </div>
-
-    <div id="signupLinks" class="hidden">
-      <span class="link" onclick="showAuth('login')">Already have an account? Login</span>
-    </div>
-
-    <div id="forgotLinks" class="hidden">
-      <span class="link" onclick="showAuth('login')">Back to Login</span>
-    </div>
+  <div id="signupFields" class="hidden">
+   <label>Full Name</label>
+   <input id="fullName" placeholder="Enter your full name">
   </div>
+
+  <label>Email Address</label>
+  <input id="email" type="email" placeholder="Enter your Gmail">
+
+  <div id="passwordWrap">
+   <label>Password</label>
+   <input id="password" type="password" placeholder="Enter password">
+  </div>
+
+  <div id="confirmWrap" class="hidden">
+   <label>Confirm Password</label>
+   <input id="confirmPassword" type="password" placeholder="Confirm password">
+  </div>
+
+  <button class="btn" id="authButton" onclick="submitAuth()">Login</button>
+  <p id="authMessage" class="message"></p>
+
+  <div id="loginLinks">
+   <span class="link" onclick="showAuth('forgot')">Forgot Password?</span><br>
+   <span class="link" onclick="showAuth('signup')">Create Student Account</span>
+  </div>
+
+  <div id="signupLinks" class="hidden">
+   <span class="link" onclick="showAuth('login')">Already have an account? Login</span>
+  </div>
+
+  <div id="forgotLinks" class="hidden">
+   <span class="link" onclick="showAuth('login')">Back to Login</span>
+  </div>
+ </div>
 </div>
 
-<!-- RESET PASSWORD -->
-<div id="resetPage" class="auth-wrap hidden">
-  <div class="auth-box">
-    <h2>Reset Password 🔐</h2>
-    <p class="muted">Enter your new password below.</p>
-    <label>New Password</label>
-    <input id="newPassword" type="password" placeholder="New password">
-    <label>Confirm New Password</label>
-    <input id="newPassword2" type="password" placeholder="Confirm new password">
-    <button class="btn" onclick="saveNewPassword()">Update Password</button>
-    <p id="resetMessage" class="message"></p>
-  </div>
+<div id="resetPage" class="auth hidden">
+ <div class="authbox">
+  <h2>Reset Password 🔐</h2>
+  <label>New Password</label>
+  <input id="newPassword" type="password">
+  <label>Confirm New Password</label>
+  <input id="newPassword2" type="password">
+  <button class="btn" onclick="saveNewPassword()">Update Password</button>
+  <p id="resetMessage" class="message"></p>
+ </div>
 </div>
 
-<!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
-  <aside class="sidebar">
-    <div class="logo">Topper<span>Nova</span></div>
-    <button class="side-btn active" onclick="openSection('overview',this)">🏠 Dashboard</button>
-    <button class="side-btn" onclick="openSection('mycourse',this)">📚 My Courses</button>
-    <button class="side-btn" onclick="openSection('subjectsDash',this)">📖 Subjects</button>
-    <button class="side-btn" onclick="openSection('payment',this)">💳 Buy Batch</button>
-    <button class="side-btn" id="adminMenu" onclick="openSection('admin',this)">🛠️ Admin Panel</button>
-    <button class="side-btn" onclick="openSection('profile',this)">👤 Profile</button>
-    <button class="side-btn" onclick="logout()">🚪 Logout</button>
-  </aside>
+ <aside class="sidebar">
+  <div class="logo">Topper<span>Nova</span></div>
 
-  <main class="main">
-    <div class="welcome">
-      <h1 id="welcomeName">Welcome!</h1>
-      <p class="muted">Welcome to your TopperNova student dashboard.</p>
+  <div id="studentMenu">
+   <button class="sidebtn active" onclick="openSection('overview',this)">🏠 Dashboard</button>
+   <button class="sidebtn" onclick="openSection('mycourse',this)">📚 My Courses</button>
+   <button class="sidebtn" onclick="openSection('subjectsDash',this)">📖 Subjects</button>
+   <button class="sidebtn" id="paymentMenu" onclick="openSection('payment',this)">💳 Buy Batch</button>
+   <button class="sidebtn" onclick="openSection('profile',this)">👤 Profile</button>
+  </div>
+
+  <div id="adminMenu" class="hidden">
+   <button class="sidebtn active" onclick="openSection('admin',this)">🛠️ Admin Panel</button>
+   <button class="sidebtn" onclick="loadAdminPayments()">🔄 Refresh Payments</button>
+  </div>
+
+  <button class="sidebtn" onclick="logout()">🚪 Logout</button>
+ </aside>
+
+ <main class="main">
+  <div class="welcome">
+   <h1 id="welcomeName">Welcome!</h1>
+   <p class="muted" id="welcomeSub">TopperNova Dashboard</p>
+  </div>
+
+  <div id="overview" class="dashSection">
+   <h2>Dashboard</h2>
+   <div class="stat">Admission Number: <strong id="admissionNo">Loading...</strong></div>
+   <div class="cards">
+    <div class="card">
+     <h3>📚 Class 10 Batch</h3>
+     <p id="courseStatus">Check your course access.</p>
+     <button class="btn" onclick="openSectionByName('mycourse')">View Batch</button>
     </div>
-
-    <div id="overview" class="dashSection">
-      <h2>Dashboard</h2>
-      <div class="stat">Admission Number: <strong id="admissionNo">Loading...</strong></div>
-      <div class="cards">
-        <div class="card"><h3>📚 Class 10 Batch</h3><p id="courseStatus">Check your course access.</p><button class="btn" onclick="openSectionByName('payment')">View Batch</button></div>
-        <div class="card"><h3>💳 Payment</h3><p>Submit your payment details and track approval.</p><button class="btn" onclick="openSectionByName('payment')">Payment Page</button></div>
-      </div>
+    <div class="card" id="overviewPaymentCard">
+     <h3>💳 Payment</h3>
+     <p>Submit payment details and track approval.</p>
+     <button class="btn" onclick="openSectionByName('payment')">Payment Page</button>
     </div>
+   </div>
+  </div>
 
-    <div id="mycourse" class="dashSection hidden">
-      <h2>My Courses</h2>
-      <div class="card">
-        <h3>📚 Class 10 Complete Batch</h3>
-        <p id="courseAccessText">Checking course access...</p>
-        <div id="courseContent" class="hidden">
-          <div class="subject">🎥 Your Class 10 lessons will appear here.</div>
-          <p class="muted">Course access is active. Add your authorised lesson links here.</p>
-        </div>
-        <button class="btn" onclick="openSectionByName('payment')" id="buyCourseButton">Buy Batch – ₹299</button>
-      </div>
+  <div id="mycourse" class="dashSection hidden">
+   <h2>My Courses</h2>
+   <div class="card">
+    <h3>📚 Class 10 Complete Batch</h3>
+    <p id="courseAccessText">Checking course access...</p>
+    <div id="courseContent" class="hidden">
+     <div class="subject">🎥 Your Class 10 lessons will appear here.</div>
+     <p class="muted">Course access is active.</p>
     </div>
+    <button class="btn" id="buyCourseButton" onclick="openSectionByName('payment')">Buy Batch – ₹299</button>
+   </div>
+  </div>
 
-    <div id="subjectsDash" class="dashSection hidden">
-      <h2>📖 Subjects</h2>
-      <div class="subject">📐 Mathematics</div>
-      <div class="subject">🔬 Science</div>
-      <div class="subject">🌍 Social Science</div>
-      <div class="subject">📖 English</div>
-      <div class="subject">📝 Hindi</div>
+  <div id="subjectsDash" class="dashSection hidden">
+   <h2>📖 Subjects</h2>
+   <div class="subject">📐 Mathematics</div>
+   <div class="subject">🔬 Science</div>
+   <div class="subject">🌍 Social Science</div>
+   <div class="subject">📖 English</div>
+   <div class="subject">📝 Hindi</div>
+  </div>
+
+  <div id="payment" class="dashSection hidden">
+   <h2>💳 Class 10 Batch Payment</h2>
+   <div class="panel">
+    <h3>Class 10 Complete Batch</h3>
+    <div class="price">₹299</div>
+    <p class="muted">Pay using UPI or scan the QR code. Submit your UTR for manual verification.</p>
+    <p style="margin-top:15px">UPI ID: <strong id="upiDisplay">saurav2707@fam</strong></p>
+    <button class="btn small" onclick="copyUPI()">Copy UPI ID</button>
+    <button class="btn" onclick="openUPI()">Pay ₹299 using UPI App</button>
+    <div class="center">
+     <h3>📷 Scan & Pay</h3>
+     <img class="qr" src="qr_name_hidden.jpg.jpeg" alt="TopperNova Payment QR">
     </div>
+   </div>
 
-    <!-- PAYMENT WITH QR -->
-    <div id="payment" class="dashSection hidden">
-      <h2>💳 Class 10 Batch Payment</h2>
+   <div class="panel">
+    <h3>Submit Payment Details</h3>
+    <label>UTR / Transaction Reference Number</label>
+    <input id="utrInput" placeholder="Enter your UTR number">
+    <button class="btn" onclick="submitPayment()">Submit for Verification</button>
+    <p id="paymentMessage" class="message"></p>
+   </div>
 
-      <div class="payment-box">
-        <h3>Class 10 Complete Batch</h3>
-        <div class="price">₹299</div>
+   <div class="panel">
+    <h3>My Payment Requests</h3>
+    <div id="myPayments">Loading...</div>
+   </div>
+  </div>
 
-        <p class="muted">
-          Pay using your UPI app or scan the QR code below.
-          After payment, submit your UTR number for manual verification.
-        </p>
+  <div id="admin" class="dashSection hidden">
+   <h2>🛠️ Admin Panel</h2>
+   <p class="muted">Manage student payments and batch access.</p>
+   <button class="btn" onclick="loadAdminPayments()">🔄 Refresh Payment Requests</button>
+   <div id="adminPayments">Loading payment requests...</div>
+  </div>
 
-        <p style="margin-top:16px">
-          UPI ID: <strong id="upiDisplay">Add UPI ID in code</strong>
-        </p>
-
-        <button class="btn small" onclick="copyUPI()">Copy UPI ID</button>
-        <br>
-        <button class="btn" onclick="openUPI()">Pay ₹299 using UPI App</button>
-
-        <div class="qr-wrap">
-          <h3>📷 Scan & Pay ₹299</h3>
-          <img
-            class="qr-image"
-            src="qr_name_hidden.jpg.jpeg"
-            alt="TopperNova Payment QR"
-          >
-          <p class="muted">Scan this QR code using your UPI app.</p>
-        </div>
-      </div>
-
-      <div class="payment-box">
-        <h3>Submit Payment Details</h3>
-        <label>UTR / Transaction Reference Number</label>
-        <input id="utrInput" placeholder="Enter your UTR number">
-        <button class="btn" onclick="submitPayment()">Submit for Verification</button>
-        <p id="paymentMessage" class="message"></p>
-      </div>
-
-      <div class="payment-box">
-        <h3>My Payment Requests</h3>
-        <div id="myPayments">Loading...</div>
-      </div>
-    </div>
-
-    <div id="admin" class="dashSection hidden">
-      <h2>🛠️ Admin Dashboard</h2>
-      <p class="muted">Review UTR details and verify payment in your UPI account before approving.</p>
-      <button class="btn" onclick="loadAdminPayments()">Refresh Payments</button>
-      <div id="adminPayments">Loading payment requests...</div>
-    </div>
-
-    <div id="profile" class="dashSection hidden">
-      <h2>👤 My Profile</h2>
-      <div class="stat">Name: <strong id="profileName"></strong></div>
-      <div class="stat">Email: <strong id="profileEmail"></strong></div>
-      <div class="stat">Admission Number: <strong id="profileAdmission"></strong></div>
-    </div>
-  </main>
+  <div id="profile" class="dashSection hidden">
+   <h2>👤 My Profile</h2>
+   <div class="stat">Name: <strong id="profileName"></strong></div>
+   <div class="stat">Email: <strong id="profileEmail"></strong></div>
+   <div class="stat">Admission Number: <strong id="profileAdmission"></strong></div>
+  </div>
+ </main>
 </div>
 
 <script>
-const SUPABASE_URL = "https://dmfxmoyehkwrumzdorzr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_IDL2wnMXsVPER-OO2VEyQQ_hlyMyL2K";
+const SUPABASE_URL="https://dmfxmoyehkwrumzdorzr.supabase.co";
+const SUPABASE_KEY="sb_publishable_IDL2wnMXsVPER-OO2VEyQQ_hlyMyL2K";
+const PAYMENT_UPI_ID="saurav2707@fam";
+const PAYMENT_NAME="TopperNova";
 
-/* Your UPI ID */
-const PAYMENT_UPI_ID = "saurav2707@fam";
-const PAYMENT_NAME = "TopperNova";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const $=id=>document.getElementById(id);
 
-let currentUser = null;
-let studentProfile = null;
-let isAdmin = false;
-let recoveryMode = false;
+let currentUser=null;
+let studentProfile=null;
+let isAdmin=false;
+let hasApprovedPayment=false;
 
-const $ = id => document.getElementById(id);
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 
 function hideAll(){
-  ["home","auth","resetPage","dashboard"].forEach(id=>$(id).classList.add("hidden"));
+ ["home","auth","resetPage","dashboard"].forEach(id=>$(id).classList.add("hidden"));
+}
+
+function loading(){
+ hideAll();
+ $("siteHeader").classList.add("hidden");
+ $("whatsappFloat").classList.add("hidden");
+ $("loading").classList.remove("hidden");
+}
+
+function doneLoading(){
+ $("loading").classList.add("hidden");
 }
 
 function showHome(){
-  hideAll();
-  $("siteHeader").classList.remove("hidden");
-  $("home").classList.remove("hidden");
+ hideAll();
+ $("siteHeader").classList.remove("hidden");
+ $("home").classList.remove("hidden");
+ $("whatsappFloat").classList.remove("hidden");
+ doneLoading();
 }
 
 function showAuth(mode){
-  hideAll();
-  $("siteHeader").classList.remove("hidden");
-  $("auth").classList.remove("hidden");
-  $("authMessage").textContent = "";
+ hideAll();
+ $("siteHeader").classList.remove("hidden");
+ $("auth").classList.remove("hidden");
+ $("whatsappFloat").classList.remove("hidden");
+ $("authMessage").textContent="";
 
-  $("signupFields").classList.toggle("hidden",mode!=="signup");
-  $("confirmWrap").classList.toggle("hidden",mode!=="signup");
-  $("loginLinks").classList.toggle("hidden",mode!=="login");
-  $("signupLinks").classList.toggle("hidden",mode!=="signup");
-  $("forgotLinks").classList.toggle("hidden",mode!=="forgot");
+ $("signupFields").classList.toggle("hidden",mode!=="signup");
+ $("confirmWrap").classList.toggle("hidden",mode!=="signup");
+ $("passwordWrap").classList.toggle("hidden",mode==="forgot");
 
-  if(mode==="signup"){
-    $("authTitle").textContent="Create Student Account";
-    $("authButton").textContent="Create Account";
-  }else if(mode==="forgot"){
-    $("authTitle").textContent="Forgot Password";
-    $("authButton").textContent="Send Recovery Email";
-  }else{
-    $("authTitle").textContent="Student Login";
-    $("authButton").textContent="Login";
-  }
-  $("password").classList.toggle("hidden",mode==="forgot");
+ $("loginLinks").classList.toggle("hidden",mode!=="login");
+ $("signupLinks").classList.toggle("hidden",mode!=="signup");
+ $("forgotLinks").classList.toggle("hidden",mode!=="forgot");
+
+ $("authTitle").textContent=
+  mode==="signup"?"Create Student Account":
+  mode==="forgot"?"Forgot Password":"Student Login";
+
+ $("authButton").textContent=
+  mode==="signup"?"Create Account":
+  mode==="forgot"?"Send Recovery Email":"Login";
+
+ doneLoading();
 }
 
 async function submitAuth(){
-  const mode=$("authTitle").textContent;
-  const email=$("email").value.trim();
-  const password=$("password").value;
+ const mode=$("authTitle").textContent;
+ const email=$("email").value.trim();
+ const password=$("password").value;
 
-  $("authMessage").textContent="Please wait...";
+ $("authMessage").textContent="Please wait...";
 
-  if(!email){
-    $("authMessage").textContent="Please enter your email.";
-    return;
+ if(!email){
+  $("authMessage").textContent="Enter your email.";
+  return;
+ }
+
+ if(mode==="Forgot Password"){
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+   redirectTo:location.origin+location.pathname
+  });
+  $("authMessage").textContent=error?error.message:"Password reset link sent. Check your email.";
+  return;
+ }
+
+ if(mode==="Create Student Account"){
+  const name=$("fullName").value.trim();
+
+  if(!name){
+   $("authMessage").textContent="Enter your name.";
+   return;
+  }
+  if(password.length<6){
+   $("authMessage").textContent="Password must be at least 6 characters.";
+   return;
+  }
+  if(password!==$("confirmPassword").value){
+   $("authMessage").textContent="Passwords do not match.";
+   return;
   }
 
-  if(mode==="Forgot Password"){
-    const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-      redirectTo:window.location.origin+window.location.pathname
-    });
-    $("authMessage").textContent=error?error.message:"Recovery email sent. Check Inbox and Spam.";
-    return;
-  }
-
-  if(!password){
-    $("authMessage").textContent="Please enter your password.";
-    return;
-  }
-
-  if(mode==="Create Student Account"){
-    const name=$("fullName").value.trim();
-    const confirm=$("confirmPassword").value;
-    if(!name){$("authMessage").textContent="Enter your full name.";return;}
-    if(password.length<6){$("authMessage").textContent="Password must be at least 6 characters.";return;}
-    if(password!==confirm){$("authMessage").textContent="Passwords do not match.";return;}
-
-    const {data,error}=await supabaseClient.auth.signUp({
-      email,password,
-      options:{data:{full_name:name}}
-    });
-    if(error){
-      $("authMessage").textContent=error.message;
-      return;
-    }
-    $("authMessage").textContent="Account created! You can now log in.";
-    showAuth("login");
-    $("email").value=email;
-    return;
-  }
-
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(error){
-    $("authMessage").textContent=error.message;
-    return;
-  }
-  await loadDashboard(data.user);
-}
-
-async function saveNewPassword(){
-  const p1=$("newPassword").value;
-  const p2=$("newPassword2").value;
-  if(p1.length<6){
-    $("resetMessage").textContent="Password must be at least 6 characters.";
-    return;
-  }
-  if(p1!==p2){
-    $("resetMessage").textContent="Passwords do not match.";
-    return;
-  }
-  const {error}=await supabaseClient.auth.updateUser({password:p1});
-  if(error){
-    $("resetMessage").textContent=error.message;
-    return;
-  }
-  recoveryMode=false;
-  $("resetMessage").textContent="Password updated successfully. You can now log in.";
-  setTimeout(()=>showAuth("login"),1500);
-}
-
-async function loadDashboard(user){
-  currentUser=user;
-  hideAll();
-  $("siteHeader").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  $("welcomeName").textContent="Welcome, "+(user.user_metadata?.full_name||"Student")+"!";
-  $("profileName").textContent=user.user_metadata?.full_name||"Student";
-  $("profileEmail").textContent=user.email||"";
-  $("admissionNo").textContent="Loading...";
-  $("profileAdmission").textContent="Loading...";
-
-  const {data:profile,error:profileError}=await supabaseClient
-    .from("profiles")
-    .select("full_name, admission_no")
-    .eq("id",user.id)
-    .maybeSingle();
-
-  studentProfile=profile;
-  if(profile){
-    $("admissionNo").textContent=profile.admission_no;
-    $("profileAdmission").textContent=profile.admission_no;
-    $("welcomeName").textContent="Welcome, "+(profile.full_name||"Student")+"!";
-  }else{
-    $("admissionNo").textContent="Not found";
-    $("profileAdmission").textContent="Not found";
-    if(profileError) console.error(profileError);
-  }
-
-  const {data:adminRow}=await supabaseClient
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-  isAdmin=!!adminRow;
-  $("adminMenu").classList.toggle("hidden",!isAdmin);
-
-  await loadMyPayments();
-  openSectionByName("overview");
-}
-
-function openSection(name,button){
-  document.querySelectorAll(".dashSection").forEach(el=>el.classList.add("hidden"));
-  $(name).classList.remove("hidden");
-  document.querySelectorAll(".side-btn").forEach(el=>el.classList.remove("active"));
-  if(button)button.classList.add("active");
-
-  if(name==="admin" && isAdmin)loadAdminPayments();
-  if(name==="payment")loadMyPayments();
-}
-
-function openSectionByName(name){
-  const btn=[...document.querySelectorAll(".side-btn")]
-    .find(b=>b.getAttribute("onclick")?.includes("'"+name+"'"));
-  openSection(name,btn);
-}
-
-async function loadMyPayments(){
-  if(!currentUser)return;
-  const {data,error}=await supabaseClient
-    .from("payments")
-    .select("id,amount,utr_number,status,created_at")
-    .eq("student_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    $("myPayments").textContent=error.message;
-    return;
-  }
-
-  const approved=(data||[]).some(p=>p.status==="approved");
-  $("courseStatus").textContent=approved?"✅ Course Unlocked":"🔒 Course Locked";
-  $("courseAccessText").textContent=approved
-    ?"Your payment is approved. Your course access is active."
-    :"Your course is locked until payment is approved.";
-  $("courseContent").classList.toggle("hidden",!approved);
-  $("buyCourseButton").classList.toggle("hidden",approved);
-
-  if(!data?.length){
-    $("myPayments").textContent="No payment requests submitted yet.";
-    return;
-  }
-
-  $("myPayments").innerHTML=data.map(p=>{
-    const date=new Date(p.created_at).toLocaleString();
-    return `<div class="subject">
-      <div class="row"><strong>₹${p.amount}</strong><span class="status ${p.status}">${p.status.toUpperCase()}</span></div>
-      <p class="muted">UTR: ${escapeHTML(p.utr_number)}</p>
-      <p class="muted">${escapeHTML(date)}</p>
-    </div>`;
-  }).join("");
-}
-
-async function submitPayment(){
-  const utr=$("utrInput").value.trim();
-  if(!utr){
-    $("paymentMessage").textContent="Please enter your UTR number.";
-    return;
-  }
-  if(utr.length<6){
-    $("paymentMessage").textContent="Please check your UTR number.";
-    return;
-  }
-
-  $("paymentMessage").textContent="Submitting...";
-  const {error}=await supabaseClient.from("payments").insert({
-    student_id:currentUser.id,
-    amount:299,
-    utr_number:utr,
-    status:"pending"
+  const {data,error}=await supabaseClient.auth.signUp({
+   email,
+   password,
+   options:{data:{full_name:name}}
   });
 
   if(error){
-    $("paymentMessage").textContent=error.message;
-    return;
+   $("authMessage").textContent=error.message;
+   return;
   }
-  $("utrInput").value="";
-  $("paymentMessage").textContent="Payment request submitted. Wait for admin verification.";
+
+  if(data.session&&data.user){
+   await loadDashboard(data.user);
+  }else{
+   $("authMessage").textContent="Account created. Check your email if confirmation is enabled, then log in.";
+  }
+  return;
+ }
+
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+ if(error){
+  $("authMessage").textContent=error.message;
+  return;
+ }
+
+ if(data.user)await loadDashboard(data.user);
+}
+
+async function saveNewPassword(){
+ const p=$("newPassword").value;
+ const p2=$("newPassword2").value;
+
+ if(p.length<6){
+  $("resetMessage").textContent="Password must be at least 6 characters.";
+  return;
+ }
+ if(p!==p2){
+  $("resetMessage").textContent="Passwords do not match.";
+  return;
+ }
+
+ $("resetMessage").textContent="Updating...";
+
+ const {error}=await supabaseClient.auth.updateUser({password:p});
+
+ if(error){
+  $("resetMessage").textContent=error.message;
+  return;
+ }
+
+ $("resetMessage").textContent="Password updated successfully.";
+ setTimeout(()=>showAuth("login"),1200);
+}
+
+async function loadDashboard(user){
+ loading();
+ currentUser=user;
+ isAdmin=false;
+ hasApprovedPayment=false;
+ studentProfile=null;
+
+ try{
+  const {data:adminRow,error:adminError}=await supabaseClient
+   .from("admin_users")
+   .select("user_id")
+   .eq("user_id",user.id)
+   .maybeSingle();
+
+  if(adminError){
+   throw new Error("Admin role check failed: "+adminError.message);
+  }
+
+  isAdmin=!!adminRow;
+
+  if(isAdmin){
+   $("studentMenu").classList.add("hidden");
+   $("adminMenu").classList.remove("hidden");
+
+   $("welcomeName").textContent="Welcome, Admin!";
+   $("welcomeSub").textContent="TopperNova Administration Panel";
+
+   $("whatsappFloat").classList.add("hidden");
+   $("siteHeader").classList.add("hidden");
+   $("home").classList.add("hidden");
+   $("auth").classList.add("hidden");
+   $("dashboard").classList.remove("hidden");
+
+   doneLoading();
+   openSection("admin");
+   await loadAdminPayments();
+   return;
+  }
+
+  $("adminMenu").classList.add("hidden");
+  $("studentMenu").classList.remove("hidden");
+  $("whatsappFloat").classList.remove("hidden");
+
+  const {data:profile,error:profileError}=await supabaseClient
+   .from("profiles")
+   .select("id,full_name,admission_no")
+   .eq("id",user.id)
+   .maybeSingle();
+
+  if(profileError)throw profileError;
+
+  studentProfile=profile||{
+   full_name:user.user_metadata?.full_name||user.email,
+   admission_no:"Not available"
+  };
+
+  $("welcomeName").textContent="Welcome, "+(studentProfile.full_name||"Student")+"!";
+  $("welcomeSub").textContent="Welcome to your TopperNova student dashboard.";
+  $("admissionNo").textContent=studentProfile.admission_no||"Not available";
+  $("profileName").textContent=studentProfile.full_name||"";
+  $("profileEmail").textContent=user.email||"";
+  $("profileAdmission").textContent=studentProfile.admission_no||"Not available";
+
   await loadMyPayments();
+
+  $("dashboard").classList.remove("hidden");
+  doneLoading();
+  openSection("overview");
+
+ }catch(e){
+  console.error(e);
+  doneLoading();
+  hideAll();
+  $("siteHeader").classList.remove("hidden");
+  $("auth").classList.remove("hidden");
+  $("authTitle").textContent="Account Error";
+  $("authMessage").textContent=e.message||"Could not load account. Please check your database permissions.";
+  $("passwordWrap").classList.add("hidden");
+  $("signupFields").classList.add("hidden");
+  $("confirmWrap").classList.add("hidden");
+  $("loginLinks").classList.add("hidden");
+  $("signupLinks").classList.add("hidden");
+  $("forgotLinks").classList.remove("hidden");
+ }
+}
+
+function openSection(name,button){
+ if(isAdmin&&name!=="admin")name="admin";
+ if(!isAdmin&&name==="admin")return;
+
+ if(!isAdmin&&name==="payment"&&hasApprovedPayment){
+  alert("Your batch is already approved.");
+  name="mycourse";
+ }
+
+ document.querySelectorAll(".dashSection").forEach(x=>x.classList.add("hidden"));
+ $(name).classList.remove("hidden");
+
+ document.querySelectorAll(".sidebtn").forEach(x=>x.classList.remove("active"));
+
+ if(button){
+  button.classList.add("active");
+ }else{
+  const menu=isAdmin?$("adminMenu"):$("studentMenu");
+  const target=menu.querySelector(".sidebtn");
+  if(target)target.classList.add("active");
+ }
+}
+
+function openSectionByName(name){
+ openSection(name);
+}
+
+async function loadMyPayments(){
+ const {data,error}=await supabaseClient
+  .from("payments")
+  .select("*")
+  .eq("student_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  console.error(error);
+  $("myPayments").textContent="Could not load payment history.";
+  return;
+ }
+
+ const rows=data||[];
+ hasApprovedPayment=rows.some(p=>p.status==="approved");
+
+ $("paymentMenu").classList.toggle("hidden",hasApprovedPayment);
+ $("overviewPaymentCard").classList.toggle("hidden",hasApprovedPayment);
+ $("buyCourseButton").classList.toggle("hidden",hasApprovedPayment);
+
+ if(hasApprovedPayment){
+  $("courseStatus").innerHTML='<span class="approved">✅ Batch Access Approved</span>';
+  $("courseAccessText").innerHTML='<span class="approved">✅ Your Class 10 batch is unlocked.</span>';
+  $("courseContent").classList.remove("hidden");
+ }else{
+  $("courseStatus").innerHTML='<span class="status">⏳ Batch not unlocked yet</span>';
+  $("courseAccessText").textContent="Your batch is locked. Complete payment and wait for admin approval.";
+  $("courseContent").classList.add("hidden");
+ }
+
+ $("myPayments").innerHTML=rows.length?rows.map(p=>`
+  <div class="subject">
+   <div><b>₹${esc(p.amount)}</b> — <span class="status ${esc(p.status)}">${esc(p.status.toUpperCase())}</span></div>
+   <p class="muted">UTR: ${esc(p.utr_number)}</p>
+   <p class="muted">Date: ${esc(new Date(p.created_at).toLocaleString())}</p>
+  </div>
+ `).join(""):'<p class="muted">No payment requests yet.</p>';
+}
+
+async function submitPayment(){
+ if(!currentUser||isAdmin)return;
+
+ if(hasApprovedPayment){
+  alert("Your batch is already approved.");
+  return;
+ }
+
+ const utr=$("utrInput").value.trim();
+
+ if(!utr){
+  $("paymentMessage").textContent="Enter your UTR number.";
+  return;
+ }
+ if(utr.length<6){
+  $("paymentMessage").textContent="Please check your UTR number.";
+  return;
+ }
+
+ $("paymentMessage").textContent="Submitting...";
+
+ const {error}=await supabaseClient
+  .from("payments")
+  .insert({
+   student_id:currentUser.id,
+   amount:299,
+   utr_number:utr,
+   status:"pending"
+  });
+
+ if(error){
+  $("paymentMessage").textContent="Error: "+error.message;
+  return;
+ }
+
+ $("paymentMessage").textContent="Payment request submitted successfully!";
+ $("utrInput").value="";
+ await loadMyPayments();
 }
 
 async function loadAdminPayments(){
-  if(!isAdmin){
-    $("adminPayments").textContent="Admin access required.";
-    return;
+ if(!isAdmin||!currentUser)return;
+
+ $("adminPayments").innerHTML="<p class='muted'>Loading payment requests...</p>";
+
+ const {data:payments,error}=await supabaseClient
+  .from("payments")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("adminPayments").innerHTML="<p class='message'>Error loading payments: "+esc(error.message)+"</p>";
+  return;
+ }
+
+ if(!payments||payments.length===0){
+  $("adminPayments").innerHTML="<p class='muted'>No payment requests found.</p>";
+  await loadAdminStudents();
+  return;
+ }
+
+ const studentIds=[...new Set(payments.map(p=>p.student_id))];
+
+ const {data:profiles, error:profileError}=await supabaseClient
+  .from("profiles")
+  .select("id,full_name,admission_no")
+  .in("id",studentIds);
+
+ if(profileError){
+  $("adminPayments").innerHTML="<p class='message'>Could not load student profiles: "+esc(profileError.message)+"</p>";
+  return;
+ }
+
+ const profileMap={};
+ (profiles||[]).forEach(p=>profileMap[p.id]=p);
+
+ let html=`
+ <h3 style="margin:25px 0 12px">Payment Requests</h3>
+ <div class="tablewrap">
+ <table>
+ <thead><tr>
+ <th>Student Name</th>
+ <th>Admission No.</th>
+ <th>UTR</th>
+ <th>Amount</th>
+ <th>Date</th>
+ <th>Status</th>
+ <th>Action</th>
+ </tr></thead><tbody>`;
+
+ payments.forEach(p=>{
+  const profile=profileMap[p.student_id]||{};
+  const status=p.status||"pending";
+
+  html+=`<tr>
+   <td>${esc(profile.full_name||"Name unavailable")}</td>
+   <td>${esc(profile.admission_no||"Unavailable")}</td>
+   <td>${esc(p.utr_number)}</td>
+   <td>₹${esc(p.amount)}</td>
+   <td>${esc(new Date(p.created_at).toLocaleString())}</td>
+   <td><span class="status ${esc(status)}">${esc(status.toUpperCase())}</span></td>
+   <td>`;
+
+  if(status==="pending"){
+   html+=`
+    <button class="btn green small" onclick="changePaymentStatus('${p.id}','approved')">Approve</button>
+    <button class="btn red small" onclick="changePaymentStatus('${p.id}','rejected')">Reject</button>`;
+  }else if(status==="rejected"){
+   html+=`<button class="btn gray small" onclick="changePaymentStatus('${p.id}','pending')">Set Pending</button>`;
+  }else if(status==="revoked"){
+   html+=`<button class="btn green small" onclick="changePaymentStatus('${p.id}','approved')">Restore</button>`;
+  }else{
+   html+=`<span class="approved">Approved</span>`;
   }
 
-  $("adminPayments").textContent="Loading...";
-  const {data,error}=await supabaseClient
-    .from("payments")
-    .select("id,student_id,amount,utr_number,status,created_at")
-    .order("created_at",{ascending:false});
+  html+="</td></tr>";
+ });
 
-  if(error){
-    $("adminPayments").textContent=error.message;
-    return;
-  }
-  if(!data?.length){
-    $("adminPayments").textContent="No payment requests found.";
-    return;
-  }
+ html+=`</tbody></table></div>`;
+ $("adminPayments").innerHTML=html;
 
-  $("adminPayments").innerHTML=data.map(p=>{
-    const date=new Date(p.created_at).toLocaleString();
-    const buttons=p.status==="pending"
-      ? `<button class="btn small" onclick="updatePayment('${p.id}','approved')">Approve</button>
-         <button class="btn danger small" onclick="updatePayment('${p.id}','rejected')">Reject</button>`
-      : "";
-    return `<div class="payment-box">
-      <p><strong>Amount:</strong> ₹${p.amount}</p>
-      <p><strong>Student ID:</strong> ${escapeHTML(p.student_id)}</p>
-      <p><strong>UTR:</strong> ${escapeHTML(p.utr_number)}</p>
-      <p><strong>Date:</strong> ${escapeHTML(date)}</p>
-      <p><strong>Status:</strong> <span class="status ${p.status}">${p.status.toUpperCase()}</span></p>
-      ${buttons}
-    </div>`;
-  }).join("");
+ await loadAdminStudents();
 }
 
-async function updatePayment(id,status){
-  if(!isAdmin)return;
-  const confirmAction=confirm("Are you sure you want to "+status+" this payment?");
-  if(!confirmAction)return;
+async function changePaymentStatus(paymentId,newStatus){
+ if(!isAdmin)return;
+
+ const confirmText=newStatus==="approved"?"Approve this payment?":
+  newStatus==="rejected"?"Reject this payment?":
+  newStatus==="pending"?"Set this request to pending?":"Continue?";
+
+ if(!confirm(confirmText))return;
+
+ const {error}=await supabaseClient
+  .from("payments")
+  .update({status:newStatus})
+  .eq("id",paymentId);
+
+ if(error){
+  alert("Could not update: "+error.message);
+  return;
+ }
+
+ await loadAdminPayments();
+}
+
+async function loadAdminStudents(){
+ if(!isAdmin)return;
+
+ const {data:profiles,error}=await supabaseClient
+  .from("profiles")
+  .select("id,full_name,admission_no")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("adminPayments").innerHTML+="<p class='message'>Student list error: "+esc(error.message)+"</p>";
+  return;
+ }
+
+ const {data:payments,payError}=await supabaseClient
+  .from("payments")
+  .select("student_id,status");
+
+ if(payError){
+  $("adminPayments").innerHTML+="<p class='message'>Access status error: "+esc(payError.message)+"</p>";
+  return;
+ }
+
+ const access={};
+ (payments||[]).forEach(p=>{
+  if(!access[p.student_id])access[p.student_id]=false;
+  if(p.status==="approved")access[p.student_id]=true;
+ });
+
+ let html=`
+ <h3 style="margin:30px 0 12px">Student Batch Access</h3>
+ <div class="tablewrap">
+ <table>
+ <thead><tr>
+ <th>Student Name</th>
+ <th>Admission Number</th>
+ <th>Batch Access</th>
+ <th>Action</th>
+ </tr></thead><tbody>`;
+
+ (profiles||[]).forEach(p=>{
+  const active=!!access[p.id];
+  html+=`<tr>
+   <td>${esc(p.full_name||"Name unavailable")}</td>
+   <td>${esc(p.admission_no||"Unavailable")}</td>
+   <td><span class="${active?'approved':'rejected'}">${active?'ACTIVE':'REMOVED / LOCKED'}</span></td>
+   <td>
+    ${active?
+     `<button class="btn red small" onclick="setStudentAccess('${p.id}',false)">Remove Access</button>`:
+     `<button class="btn green small" onclick="setStudentAccess('${p.id}',true)">Restore Access</button>`
+    }
+   </td>
+  </tr>`;
+ });
+
+ html+=`</tbody></table></div>`;
+ $("adminPayments").innerHTML+=html;
+}
+
+async function setStudentAccess(studentId,restore){
+ if(!isAdmin)return;
+
+ if(restore){
+  const {data:revoked,error:findError}=await supabaseClient
+   .from("payments")
+   .select("id")
+   .eq("student_id",studentId)
+   .eq("status","revoked")
+   .order("created_at",{ascending:false})
+   .limit(1);
+
+  if(findError){
+   alert(findError.message);
+   return;
+  }
+
+  if(!revoked||!revoked.length){
+   alert("No revoked payment record found to restore. Approve a valid payment request instead.");
+   return;
+  }
+
+  if(!confirm("Restore this student's batch access?"))return;
 
   const {error}=await supabaseClient
-    .from("payments")
-    .update({status})
-    .eq("id",id)
-    .eq("status","pending");
+   .from("payments")
+   .update({status:"approved"})
+   .eq("id",revoked[0].id);
 
   if(error){
-    alert(error.message);
-    return;
+   alert("Restore failed: "+error.message);
+   return;
   }
-  alert("Payment status updated.");
-  await loadAdminPayments();
+ }else{
+  if(!confirm("Remove this student's batch access?"))return;
+
+  const {error}=await supabaseClient
+   .from("payments")
+   .update({status:"revoked"})
+   .eq("student_id",studentId)
+   .eq("status","approved");
+
+  if(error){
+   alert("Remove failed: "+error.message);
+   return;
+  }
+ }
+
+ alert(restore?"Batch access restored.":"Batch access removed.");
+ await loadAdminPayments();
 }
 
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-async function copyUPI(){
-  if(!PAYMENT_UPI_ID||PAYMENT_UPI_ID==="PASTE_YOUR_UPI_ID_HERE"){
-    alert("First add your UPI ID in the code.");
-    return;
-  }
-  try{
-    await navigator.clipboard.writeText(PAYMENT_UPI_ID);
-    alert("UPI ID copied.");
-  }catch(e){
-    alert("Please copy the UPI ID manually: "+PAYMENT_UPI_ID);
-  }
+function copyUPI(){
+ navigator.clipboard.writeText(PAYMENT_UPI_ID)
+  .then(()=>alert("UPI ID copied: "+PAYMENT_UPI_ID))
+  .catch(()=>alert("UPI ID: "+PAYMENT_UPI_ID));
 }
 
 function openUPI(){
-  if(!PAYMENT_UPI_ID||PAYMENT_UPI_ID==="PASTE_YOUR_UPI_ID_HERE"){
-    alert("First add your UPI ID in the code.");
-    return;
-  }
-  const url="upi://pay?pa="+encodeURIComponent(PAYMENT_UPI_ID)
-    +"&pn="+encodeURIComponent(PAYMENT_NAME)
-    +"&am=299&cu=INR&tn="+encodeURIComponent("TopperNova Class 10 Batch");
-  window.location.href=url;
+ const url="upi://pay?pa="+encodeURIComponent(PAYMENT_UPI_ID)+
+  "&pn="+encodeURIComponent(PAYMENT_NAME)+
+  "&am=299&cu=INR&tn="+encodeURIComponent("TopperNova Class 10 Batch");
+ location.href=url;
 }
 
 async function logout(){
-  await supabaseClient.auth.signOut();
-  currentUser=null;
-  studentProfile=null;
-  isAdmin=false;
-  showHome();
+ await supabaseClient.auth.signOut();
+ currentUser=null;
+ isAdmin=false;
+ studentProfile=null;
+ hasApprovedPayment=false;
+ showHome();
 }
-
-supabaseClient.auth.onAuthStateChange(async(event,session)=>{
-  if(event==="PASSWORD_RECOVERY"){
-    recoveryMode=true;
-    hideAll();
-    $("siteHeader").classList.add("hidden");
-    $("resetPage").classList.remove("hidden");
-    return;
-  }
-  if(event==="SIGNED_OUT"){
-    showHome();
-  }
-});
 
 async function init(){
-  $("upiDisplay").textContent=
-    PAYMENT_UPI_ID==="PASTE_YOUR_UPI_ID_HERE"?"Add UPI ID in code":PAYMENT_UPI_ID;
+ loading();
 
-  const params=new URLSearchParams(window.location.search);
-  const {data:{session}}=await supabaseClient.auth.getSession();
+ const {data,error}=await supabaseClient.auth.getSession();
 
-  if(session && recoveryMode){
-    hideAll();
-    $("resetPage").classList.remove("hidden");
-    return;
-  }
+ if(error){
+  console.error(error);
+  showHome();
+  return;
+ }
 
-  if(session){
-    await loadDashboard(session.user);
-  }else{
-    showHome();
-  }
+ const session=data.session;
+
+ if(session&&session.user){
+  await loadDashboard(session.user);
+ }else{
+  showHome();
+ }
 }
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  hideAll();
+  $("resetPage").classList.remove("hidden");
+  doneLoading();
+ }
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+  isAdmin=false;
+  showHome();
+ }
+});
+
 init();
 </script>
 </body>
