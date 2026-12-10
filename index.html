@@ -42,11 +42,13 @@ section{padding:65px 8%}
 .field input:focus{border-color:#3988ff}
 .full{width:100%;margin-top:10px}
 .switch{text-align:center;margin-top:18px;color:#b9c8e2;font-size:14px}
-.switch a{color:#68aaff;cursor:pointer}
+.switch a,.text-link{color:#68aaff;cursor:pointer}
+.text-link{display:block;text-align:right;margin-top:12px;font-size:13px}
 #message{text-align:center;margin-top:15px;color:#83c5ff;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .dashboard{display:none;text-align:center}
 .admission{background:#081329;padding:15px;margin:18px 0;border-radius:10px;border:1px solid #344668;color:#78b4ff;font-size:19px;font-weight:bold}
 footer{text-align:center;padding:28px;background:#0d1428;color:#9aabc8;font-size:13px}
+.hidden{display:none!important}
 @media(max-width:650px){
 header{padding:15px 4%;flex-wrap:wrap;gap:15px}
 .logo{font-size:21px}
@@ -114,26 +116,54 @@ section{padding:50px 5%}
  <h2 class="section-title">👤 Student Account</h2>
 
  <div class="account-box" id="authBox">
-  <h2 id="formTitle">Create Student Account</h2>
-  <div id="signupFields">
+  <div id="loginSignupPanel">
+   <h2 id="formTitle">Create Student Account</h2>
+   <div id="signupFields">
+    <div class="field">
+     <label>Full Name</label>
+     <input id="studentName" type="text" placeholder="Enter your name" autocomplete="name">
+    </div>
+   </div>
    <div class="field">
-    <label>Full Name</label>
-    <input id="studentName" type="text" placeholder="Enter your name" autocomplete="name">
+    <label>Email Address</label>
+    <input id="studentEmail" type="email" placeholder="Enter your email" autocomplete="email">
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input id="studentPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+   </div>
+   <a class="text-link" id="forgotLink" onclick="showForgot()">Forgot Password?</a>
+   <button class="btn full" id="mainButton" onclick="handleAuth()">Create Account</button>
+   <div class="switch">
+    <span id="switchText">Already have an account?</span>
+    <a id="switchLink" onclick="toggleForm()">Login</a>
    </div>
   </div>
-  <div class="field">
-   <label>Email Address</label>
-   <input id="studentEmail" type="email" placeholder="Enter your email" autocomplete="email">
+
+  <div id="forgotPanel" class="hidden">
+   <h2>Forgot Password</h2>
+   <p style="color:#bdc9e3;text-align:center">Enter your registered email. We will send a password reset link.</p>
+   <div class="field">
+    <label>Email Address</label>
+    <input id="resetEmail" type="email" placeholder="Enter registered email">
+   </div>
+   <button class="btn full" onclick="sendResetEmail()">Send Reset Link</button>
+   <div class="switch"><a onclick="showLogin()">Back to Login</a></div>
   </div>
-  <div class="field">
-   <label>Password</label>
-   <input id="studentPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+
+  <div id="newPasswordPanel" class="hidden">
+   <h2>Create New Password</h2>
+   <div class="field">
+    <label>New Password</label>
+    <input id="newPassword" type="password" placeholder="Enter new password">
+   </div>
+   <div class="field">
+    <label>Confirm New Password</label>
+    <input id="confirmPassword" type="password" placeholder="Confirm new password">
+   </div>
+   <button class="btn full" onclick="updatePassword()">Update Password</button>
   </div>
-  <button class="btn full" id="mainButton" onclick="handleAuth()">Create Account</button>
-  <div class="switch">
-   <span id="switchText">Already have an account?</span>
-   <a id="switchLink" onclick="toggleForm()">Login</a>
-  </div>
+
   <div id="message" aria-live="polite"></div>
  </div>
 
@@ -160,134 +190,141 @@ section{padding:50px 5%}
 const PROJECT_URL = "https://dmfxmoyehkwrumzdorzr.supabase.co";
 const PUBLISHABLE_KEY = "sb_publishable_IDL2wnMXsVPER-OO2VEyQQ_hlyMyL2K";
 
-const supabaseClient = window.supabase.createClient(
- PROJECT_URL,
- PUBLISHABLE_KEY
-);
-
+const supabaseClient = window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY);
 let isSignup = true;
 
 function showMessage(text){
  document.getElementById("message").textContent = text;
 }
-
+function showPanel(panel){
+ ["loginSignupPanel","forgotPanel","newPasswordPanel"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
+ document.getElementById(panel).classList.remove("hidden");
+ showMessage("");
+}
+function showLogin(){
+ isSignup=false;
+ document.getElementById("formTitle").textContent="Student Login";
+ document.getElementById("signupFields").style.display="none";
+ document.getElementById("mainButton").textContent="Login";
+ document.getElementById("switchText").textContent="New student?";
+ document.getElementById("switchLink").textContent="Create Account";
+ document.getElementById("studentPassword").value="";
+ showPanel("loginSignupPanel");
+}
+function showForgot(){
+ document.getElementById("resetEmail").value=document.getElementById("studentEmail").value;
+ showPanel("forgotPanel");
+}
 function toggleForm(){
- isSignup = !isSignup;
- document.getElementById("formTitle").textContent =
-  isSignup ? "Create Student Account" : "Student Login";
- document.getElementById("signupFields").style.display =
-  isSignup ? "block" : "none";
- document.getElementById("mainButton").textContent =
-  isSignup ? "Create Account" : "Login";
- document.getElementById("switchText").textContent =
-  isSignup ? "Already have an account?" : "New student?";
- document.getElementById("switchLink").textContent =
-  isSignup ? "Login" : "Create Account";
- document.getElementById("studentPassword").value = "";
+ isSignup=!isSignup;
+ document.getElementById("formTitle").textContent=isSignup?"Create Student Account":"Student Login";
+ document.getElementById("signupFields").style.display=isSignup?"block":"none";
+ document.getElementById("mainButton").textContent=isSignup?"Create Account":"Login";
+ document.getElementById("switchText").textContent=isSignup?"Already have an account?":"New student?";
+ document.getElementById("switchLink").textContent=isSignup?"Login":"Create Account";
+ document.getElementById("studentPassword").value="";
  showMessage("");
 }
 
 async function handleAuth(){
- const name = document.getElementById("studentName").value.trim();
- const email = document.getElementById("studentEmail").value.trim();
- const password = document.getElementById("studentPassword").value;
- const button = document.getElementById("mainButton");
-
+ const name=document.getElementById("studentName").value.trim();
+ const email=document.getElementById("studentEmail").value.trim();
+ const password=document.getElementById("studentPassword").value;
+ const button=document.getElementById("mainButton");
  showMessage("");
 
- if(!email || !password){
-  showMessage("Please enter email and password.");
-  return;
- }
- if(password.length < 6){
-  showMessage("Password must be at least 6 characters.");
-  return;
- }
- if(isSignup && !name){
-  showMessage("Please enter your full name.");
-  return;
- }
+ if(!email||!password){showMessage("Please enter email and password.");return;}
+ if(password.length<6){showMessage("Password must be at least 6 characters.");return;}
+ if(isSignup&&!name){showMessage("Please enter your full name.");return;}
 
- button.disabled = true;
- button.textContent = "Please wait...";
-
+ button.disabled=true;
  try{
   if(isSignup){
-   const {data,error} = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options:{data:{full_name:name}}
+   const {data,error}=await supabaseClient.auth.signUp({
+    email,password,options:{data:{full_name:name}}
    });
-   if(error) throw error;
-
+   if(error)throw error;
    if(data.session){
     await loadStudentProfile();
    }else{
-    showMessage("Account created! Verify your email, then login.");
+    showMessage("Account created. Please login.");
    }
   }else{
-   const {data,error} = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-   });
-   if(error) throw error;
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
    await loadStudentProfile();
   }
- }catch(error){
-  showMessage(error.message || "Something went wrong.");
- }finally{
-  button.disabled = false;
-  button.textContent = isSignup ? "Create Account" : "Login";
- }
+ }catch(error){showMessage(error.message||"Something went wrong.");}
+ finally{button.disabled=false;button.textContent=isSignup?"Create Account":"Login";}
+}
+
+async function sendResetEmail(){
+ const email=document.getElementById("resetEmail").value.trim();
+ if(!email){showMessage("Enter your registered email.");return;}
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+   redirectTo:window.location.origin+window.location.pathname
+  });
+  if(error)throw error;
+  showMessage("Password reset email sent. Open the link in your email.");
+ }catch(error){showMessage(error.message);}
+}
+
+async function updatePassword(){
+ const password=document.getElementById("newPassword").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ if(password.length<6){showMessage("Password must be at least 6 characters.");return;}
+ if(password!==confirm){showMessage("Passwords do not match.");return;}
+ try{
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error)throw error;
+  showMessage("Password updated! You can now login.");
+  await supabaseClient.auth.signOut();
+  showLogin();
+  showMessage("Password updated successfully. Login with your new password.");
+ }catch(error){showMessage(error.message);}
 }
 
 async function loadStudentProfile(){
- const {data:{user},error:authError} = await supabaseClient.auth.getUser();
- if(authError || !user){
-  showMessage("Could not verify login. Please login again.");
-  return;
- }
-
- const {data,error} = await supabaseClient
-  .from("profiles")
-  .select("full_name, admission_no")
-  .eq("id",user.id)
-  .single();
-
- if(error){
-  showMessage("Profile could not load: " + error.message);
-  return;
- }
-
- document.getElementById("authBox").style.display = "none";
- document.getElementById("dashboard").style.display = "block";
- document.getElementById("profileName").textContent = data.full_name || "Student";
- document.getElementById("admissionNumber").textContent = data.admission_no || "Not generated";
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user){showMessage("Could not verify login.");return;}
+ const {data,error}=await supabaseClient.from("profiles")
+  .select("full_name, admission_no").eq("id",user.id).single();
+ if(error){showMessage("Profile could not load: "+error.message);return;}
+ document.getElementById("authBox").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("profileName").textContent=data.full_name||"Student";
+ document.getElementById("admissionNumber").textContent=data.admission_no||"Not generated";
 }
 
 async function logout(){
- const {error} = await supabaseClient.auth.signOut();
- if(error){
-  showMessage(error.message);
-  return;
- }
- document.getElementById("dashboard").style.display = "none";
- document.getElementById("authBox").style.display = "block";
- document.getElementById("studentPassword").value = "";
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){showMessage(error.message);return;}
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("authBox").style.display="block";
+ showLogin();
  showMessage("Logged out successfully.");
 }
 
-async function checkLogin(){
- try{
-  const {data:{session},error} = await supabaseClient.auth.getSession();
-  if(error) throw error;
-  if(session) await loadStudentProfile();
- }catch(error){
-  showMessage("Connection error: " + error.message);
+async function checkSession(){
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session){
+  const url=window.location.href;
+  if(url.includes("type=recovery")||url.includes("access_token")){
+   showPanel("newPasswordPanel");
+  }else{
+   await loadStudentProfile();
+  }
  }
 }
-
-checkLogin();
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  showPanel("newPasswordPanel");
+ }
+});
+checkSession();
 </script>
 </body>
 </html>
