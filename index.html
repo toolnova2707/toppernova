@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TopperNova - Class 10 Learning</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#070b18;color:#f5f5ff;user-select:none;-webkit-user-select:none}
@@ -75,14 +74,10 @@ footer{text-align:center;padding:30px;color:#8992ad}
 }
 </style>
 </head>
-
 <body>
 
 <div id="loading">
- <div class="center">
-  <div class="spinner"></div>
-  Loading TopperNova...
- </div>
+ <div class="center"><div class="spinner"></div>Loading TopperNova...</div>
 </div>
 
 <header id="siteHeader" class="hidden">
@@ -128,9 +123,7 @@ footer{text-align:center;padding:30px;color:#8992ad}
 
  <section id="about" class="container">
   <h2 class="center">About TopperNova</h2>
-  <div class="card">
-   <p>TopperNova is a learning platform designed to help Class 10 students study in a simple and organised way.</p>
-  </div>
+  <div class="card"><p>TopperNova is a learning platform designed to help Class 10 students study in a simple and organised way.</p></div>
  </section>
 
  <section id="contact" class="container">
@@ -149,37 +142,29 @@ footer{text-align:center;padding:30px;color:#8992ad}
 <div id="auth" class="auth hidden">
  <div class="authbox">
   <h2 id="authTitle">Student Login</h2>
-
   <div id="signupFields" class="hidden">
    <label>Full Name</label>
    <input id="fullName" placeholder="Enter your full name">
   </div>
-
   <label>Email Address</label>
   <input id="email" type="email" placeholder="Enter your Gmail">
-
   <div id="passwordWrap">
    <label>Password</label>
    <input id="password" type="password" placeholder="Enter password">
   </div>
-
   <div id="confirmWrap" class="hidden">
    <label>Confirm Password</label>
    <input id="confirmPassword" type="password" placeholder="Confirm password">
   </div>
-
   <button class="btn" id="authButton" onclick="submitAuth()">Login</button>
   <p id="authMessage" class="message"></p>
-
   <div id="loginLinks">
    <span class="link" onclick="showAuth('forgot')">Forgot Password?</span><br>
    <span class="link" onclick="showAuth('signup')">Create Student Account</span>
   </div>
-
   <div id="signupLinks" class="hidden">
    <span class="link" onclick="showAuth('login')">Already have an account? Login</span>
   </div>
-
   <div id="forgotLinks" class="hidden">
    <span class="link" onclick="showAuth('login')">Back to Login</span>
   </div>
@@ -212,7 +197,7 @@ footer{text-align:center;padding:30px;color:#8992ad}
 
   <div id="adminMenu" class="hidden">
    <button class="sidebtn active" onclick="openSection('admin',this)">🛠️ Admin Panel</button>
-   <button class="sidebtn" onclick="loadAdminPayments()">🔄 Refresh Payments</button>
+   <button class="sidebtn" onclick="showAdminTab('payments')">🔄 Refresh Payments</button>
   </div>
 
   <button class="sidebtn" onclick="logout()">🚪 Logout</button>
@@ -277,7 +262,6 @@ footer{text-align:center;padding:30px;color:#8992ad}
      <img class="qr" src="qr_name_hidden.jpg.jpeg" alt="TopperNova Payment QR">
     </div>
    </div>
-
    <div class="panel">
     <h3>Submit Payment Details</h3>
     <label>UTR / Transaction Reference Number</label>
@@ -285,18 +269,46 @@ footer{text-align:center;padding:30px;color:#8992ad}
     <button class="btn" onclick="submitPayment()">Submit for Verification</button>
     <p id="paymentMessage" class="message"></p>
    </div>
-
    <div class="panel">
     <h3>My Payment Requests</h3>
     <div id="myPayments">Loading...</div>
    </div>
   </div>
 
+  <!-- ADMIN HOME: TWO SEPARATE OPTIONS -->
   <div id="admin" class="dashSection hidden">
    <h2>🛠️ Admin Panel</h2>
-   <p class="muted">Manage student payments and batch access.</p>
-   <button class="btn" onclick="loadAdminPayments()">🔄 Refresh Payment Requests</button>
+   <p class="muted">Choose what you want to manage.</p>
+
+   <div class="cards">
+    <div class="card">
+     <h3>💳 Payment Requests</h3>
+     <p>View student names, admission numbers, UTR, amount and date. Approve or reject payments.</p>
+     <button class="btn" onclick="showAdminTab('payments')">Open Payment Requests</button>
+    </div>
+
+    <div class="card">
+     <h3>👥 Student Batch Access</h3>
+     <p>View students and remove or restore their batch access.</p>
+     <button class="btn" onclick="showAdminTab('students')">Open Batch Access</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- PAYMENT REQUESTS TAB -->
+  <div id="adminPaymentsTab" class="dashSection hidden">
+   <button class="btn gray" onclick="showAdminTab('home')">← Back to Admin Panel</button>
+   <h2>💳 Payment Requests</h2>
+   <button class="btn" onclick="loadAdminPayments()">🔄 Refresh</button>
    <div id="adminPayments">Loading payment requests...</div>
+  </div>
+
+  <!-- STUDENT ACCESS TAB -->
+  <div id="adminStudentsTab" class="dashSection hidden">
+   <button class="btn gray" onclick="showAdminTab('home')">← Back to Admin Panel</button>
+   <h2>👥 Student Batch Access</h2>
+   <button class="btn" onclick="loadAdminStudents()">🔄 Refresh</button>
+   <div id="adminStudents">Loading students...</div>
   </div>
 
   <div id="profile" class="dashSection hidden">
@@ -315,7 +327,6 @@ const PAYMENT_UPI_ID="saurav2707@fam";
 const PAYMENT_NAME="TopperNova";
 
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 
 let currentUser=null;
@@ -362,19 +373,12 @@ function showAuth(mode){
  $("signupFields").classList.toggle("hidden",mode!=="signup");
  $("confirmWrap").classList.toggle("hidden",mode!=="signup");
  $("passwordWrap").classList.toggle("hidden",mode==="forgot");
-
  $("loginLinks").classList.toggle("hidden",mode!=="login");
  $("signupLinks").classList.toggle("hidden",mode!=="signup");
  $("forgotLinks").classList.toggle("hidden",mode!=="forgot");
 
- $("authTitle").textContent=
-  mode==="signup"?"Create Student Account":
-  mode==="forgot"?"Forgot Password":"Student Login";
-
- $("authButton").textContent=
-  mode==="signup"?"Create Account":
-  mode==="forgot"?"Send Recovery Email":"Login";
-
+ $("authTitle").textContent=mode==="signup"?"Create Student Account":mode==="forgot"?"Forgot Password":"Student Login";
+ $("authButton").textContent=mode==="signup"?"Create Account":mode==="forgot"?"Send Recovery Email":"Login";
  doneLoading();
 }
 
@@ -382,7 +386,6 @@ async function submitAuth(){
  const mode=$("authTitle").textContent;
  const email=$("email").value.trim();
  const password=$("password").value;
-
  $("authMessage").textContent="Please wait...";
 
  if(!email){
@@ -401,45 +404,22 @@ async function submitAuth(){
  if(mode==="Create Student Account"){
   const name=$("fullName").value.trim();
 
-  if(!name){
-   $("authMessage").textContent="Enter your name.";
-   return;
-  }
-  if(password.length<6){
-   $("authMessage").textContent="Password must be at least 6 characters.";
-   return;
-  }
-  if(password!==$("confirmPassword").value){
-   $("authMessage").textContent="Passwords do not match.";
-   return;
-  }
+  if(!name){$("authMessage").textContent="Enter your name.";return;}
+  if(password.length<6){$("authMessage").textContent="Password must be at least 6 characters.";return;}
+  if(password!==$("confirmPassword").value){$("authMessage").textContent="Passwords do not match.";return;}
 
   const {data,error}=await supabaseClient.auth.signUp({
-   email,
-   password,
-   options:{data:{full_name:name}}
+   email,password,options:{data:{full_name:name}}
   });
 
-  if(error){
-   $("authMessage").textContent=error.message;
-   return;
-  }
-
-  if(data.session&&data.user){
-   await loadDashboard(data.user);
-  }else{
-   $("authMessage").textContent="Account created. Check your email if confirmation is enabled, then log in.";
-  }
+  if(error){$("authMessage").textContent=error.message;return;}
+  if(data.session&&data.user)await loadDashboard(data.user);
+  else $("authMessage").textContent="Account created. Check your email if confirmation is enabled, then log in.";
   return;
  }
 
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-
- if(error){
-  $("authMessage").textContent=error.message;
-  return;
- }
-
+ if(error){$("authMessage").textContent=error.message;return;}
  if(data.user)await loadDashboard(data.user);
 }
 
@@ -447,24 +427,13 @@ async function saveNewPassword(){
  const p=$("newPassword").value;
  const p2=$("newPassword2").value;
 
- if(p.length<6){
-  $("resetMessage").textContent="Password must be at least 6 characters.";
-  return;
- }
- if(p!==p2){
-  $("resetMessage").textContent="Passwords do not match.";
-  return;
- }
+ if(p.length<6){$("resetMessage").textContent="Password must be at least 6 characters.";return;}
+ if(p!==p2){$("resetMessage").textContent="Passwords do not match.";return;}
 
  $("resetMessage").textContent="Updating...";
-
  const {error}=await supabaseClient.auth.updateUser({password:p});
 
- if(error){
-  $("resetMessage").textContent=error.message;
-  return;
- }
-
+ if(error){$("resetMessage").textContent=error.message;return;}
  $("resetMessage").textContent="Password updated successfully.";
  setTimeout(()=>showAuth("login"),1200);
 }
@@ -478,33 +447,20 @@ async function loadDashboard(user){
 
  try{
   const {data:adminRow,error:adminError}=await supabaseClient
-   .from("admin_users")
-   .select("user_id")
-   .eq("user_id",user.id)
-   .maybeSingle();
+   .from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
 
-  if(adminError){
-   throw new Error("Admin role check failed: "+adminError.message);
-  }
-
+  if(adminError)throw new Error("Admin role check failed: "+adminError.message);
   isAdmin=!!adminRow;
 
   if(isAdmin){
    $("studentMenu").classList.add("hidden");
    $("adminMenu").classList.remove("hidden");
-
    $("welcomeName").textContent="Welcome, Admin!";
    $("welcomeSub").textContent="TopperNova Administration Panel";
-
    $("whatsappFloat").classList.add("hidden");
-   $("siteHeader").classList.add("hidden");
-   $("home").classList.add("hidden");
-   $("auth").classList.add("hidden");
    $("dashboard").classList.remove("hidden");
-
    doneLoading();
    openSection("admin");
-   await loadAdminPayments();
    return;
   }
 
@@ -513,10 +469,7 @@ async function loadDashboard(user){
   $("whatsappFloat").classList.remove("hidden");
 
   const {data:profile,error:profileError}=await supabaseClient
-   .from("profiles")
-   .select("id,full_name,admission_no")
-   .eq("id",user.id)
-   .maybeSingle();
+   .from("profiles").select("id,full_name,admission_no").eq("id",user.id).maybeSingle();
 
   if(profileError)throw profileError;
 
@@ -533,7 +486,6 @@ async function loadDashboard(user){
   $("profileAdmission").textContent=studentProfile.admission_no||"Not available";
 
   await loadMyPayments();
-
   $("dashboard").classList.remove("hidden");
   doneLoading();
   openSection("overview");
@@ -545,7 +497,7 @@ async function loadDashboard(user){
   $("siteHeader").classList.remove("hidden");
   $("auth").classList.remove("hidden");
   $("authTitle").textContent="Account Error";
-  $("authMessage").textContent=e.message||"Could not load account. Please check your database permissions.";
+  $("authMessage").textContent=e.message||"Could not load account. Check database permissions.";
   $("passwordWrap").classList.add("hidden");
   $("signupFields").classList.add("hidden");
   $("confirmWrap").classList.add("hidden");
@@ -556,8 +508,8 @@ async function loadDashboard(user){
 }
 
 function openSection(name,button){
- if(isAdmin&&name!=="admin")name="admin";
- if(!isAdmin&&name==="admin")return;
+ if(isAdmin&&name!=="admin"&&name!=="adminPaymentsTab"&&name!=="adminStudentsTab")name="admin";
+ if(!isAdmin&&(name==="admin"||name==="adminPaymentsTab"||name==="adminStudentsTab"))return;
 
  if(!isAdmin&&name==="payment"&&hasApprovedPayment){
   alert("Your batch is already approved.");
@@ -566,12 +518,10 @@ function openSection(name,button){
 
  document.querySelectorAll(".dashSection").forEach(x=>x.classList.add("hidden"));
  $(name).classList.remove("hidden");
-
  document.querySelectorAll(".sidebtn").forEach(x=>x.classList.remove("active"));
 
- if(button){
-  button.classList.add("active");
- }else{
+ if(button)button.classList.add("active");
+ else{
   const menu=isAdmin?$("adminMenu"):$("studentMenu");
   const target=menu.querySelector(".sidebtn");
   if(target)target.classList.add("active");
@@ -583,11 +533,8 @@ function openSectionByName(name){
 }
 
 async function loadMyPayments(){
- const {data,error}=await supabaseClient
-  .from("payments")
-  .select("*")
-  .eq("student_id",currentUser.id)
-  .order("created_at",{ascending:false});
+ const {data,error}=await supabaseClient.from("payments")
+  .select("*").eq("student_id",currentUser.id).order("created_at",{ascending:false});
 
  if(error){
   console.error(error);
@@ -623,71 +570,69 @@ async function loadMyPayments(){
 
 async function submitPayment(){
  if(!currentUser||isAdmin)return;
-
- if(hasApprovedPayment){
-  alert("Your batch is already approved.");
-  return;
- }
+ if(hasApprovedPayment){alert("Your batch is already approved.");return;}
 
  const utr=$("utrInput").value.trim();
-
- if(!utr){
-  $("paymentMessage").textContent="Enter your UTR number.";
-  return;
- }
- if(utr.length<6){
-  $("paymentMessage").textContent="Please check your UTR number.";
-  return;
- }
+ if(!utr){$("paymentMessage").textContent="Enter your UTR number.";return;}
+ if(utr.length<6){$("paymentMessage").textContent="Please check your UTR number.";return;}
 
  $("paymentMessage").textContent="Submitting...";
 
- const {error}=await supabaseClient
-  .from("payments")
-  .insert({
-   student_id:currentUser.id,
-   amount:299,
-   utr_number:utr,
-   status:"pending"
-  });
+ const {error}=await supabaseClient.from("payments").insert({
+  student_id:currentUser.id,amount:299,utr_number:utr,status:"pending"
+ });
 
- if(error){
-  $("paymentMessage").textContent="Error: "+error.message;
-  return;
- }
+ if(error){$("paymentMessage").textContent="Error: "+error.message;return;}
 
  $("paymentMessage").textContent="Payment request submitted successfully!";
  $("utrInput").value="";
  await loadMyPayments();
 }
 
+/* ADMIN TWO-OPTION NAVIGATION */
+function showAdminTab(tab){
+ if(!isAdmin)return;
+
+ if(tab==="home"){
+  openSection("admin");
+  return;
+ }
+
+ if(tab==="payments"){
+  openSection("adminPaymentsTab");
+  loadAdminPayments();
+  return;
+ }
+
+ if(tab==="students"){
+  openSection("adminStudentsTab");
+  loadAdminStudents();
+ }
+}
+
+/* PAYMENT REQUESTS ONLY */
 async function loadAdminPayments(){
  if(!isAdmin||!currentUser)return;
 
  $("adminPayments").innerHTML="<p class='muted'>Loading payment requests...</p>";
 
- const {data:payments,error}=await supabaseClient
-  .from("payments")
-  .select("*")
-  .order("created_at",{ascending:false});
+ const {data:payments,error}=await supabaseClient.from("payments")
+  .select("*").order("created_at",{ascending:false});
 
  if(error){
-  $("adminPayments").innerHTML="<p class='message'>Error loading payments: "+esc(error.message)+"</p>";
+  $("adminPayments").innerHTML="<p class='message'>Error: "+esc(error.message)+"</p>";
   return;
  }
 
  if(!payments||payments.length===0){
-  $("adminPayments").innerHTML="<p class='muted'>No payment requests found.</p>";
-  await loadAdminStudents();
+  $("adminPayments").innerHTML="<div class='panel'>No payment requests found.</div>";
   return;
  }
 
- const studentIds=[...new Set(payments.map(p=>p.student_id))];
+ const ids=[...new Set(payments.map(p=>p.student_id))];
 
- const {data:profiles, error:profileError}=await supabaseClient
-  .from("profiles")
-  .select("id,full_name,admission_no")
-  .in("id",studentIds);
+ const {data:profiles,error:profileError}=await supabaseClient.from("profiles")
+  .select("id,full_name,admission_no").in("id",ids);
 
  if(profileError){
   $("adminPayments").innerHTML="<p class='message'>Could not load student profiles: "+esc(profileError.message)+"</p>";
@@ -697,23 +642,27 @@ async function loadAdminPayments(){
  const profileMap={};
  (profiles||[]).forEach(p=>profileMap[p.id]=p);
 
- let html=`
- <h3 style="margin:25px 0 12px">Payment Requests</h3>
- <div class="tablewrap">
- <table>
+ let html=`<div class="tablewrap"><table>
  <thead><tr>
- <th>Student Name</th>
- <th>Admission No.</th>
- <th>UTR</th>
- <th>Amount</th>
- <th>Date</th>
- <th>Status</th>
- <th>Action</th>
+ <th>Student Name</th><th>Admission No.</th><th>UTR</th>
+ <th>Amount</th><th>Date</th><th>Status</th><th>Action</th>
  </tr></thead><tbody>`;
 
  payments.forEach(p=>{
   const profile=profileMap[p.student_id]||{};
   const status=p.status||"pending";
+
+  let action="";
+  if(status==="pending"){
+   action=`<button class="btn green small" onclick="changePaymentStatus('${p.id}','approved')">Approve</button>
+   <button class="btn red small" onclick="changePaymentStatus('${p.id}','rejected')">Reject</button>`;
+  }else if(status==="rejected"){
+   action=`<button class="btn gray small" onclick="changePaymentStatus('${p.id}','pending')">Set Pending</button>`;
+  }else if(status==="revoked"){
+   action=`<button class="btn green small" onclick="changePaymentStatus('${p.id}','approved')">Restore</button>`;
+  }else{
+   action="<span class='approved'>Approved</span>";
+  }
 
   html+=`<tr>
    <td>${esc(profile.full_name||"Name unavailable")}</td>
@@ -722,70 +671,51 @@ async function loadAdminPayments(){
    <td>₹${esc(p.amount)}</td>
    <td>${esc(new Date(p.created_at).toLocaleString())}</td>
    <td><span class="status ${esc(status)}">${esc(status.toUpperCase())}</span></td>
-   <td>`;
-
-  if(status==="pending"){
-   html+=`
-    <button class="btn green small" onclick="changePaymentStatus('${p.id}','approved')">Approve</button>
-    <button class="btn red small" onclick="changePaymentStatus('${p.id}','rejected')">Reject</button>`;
-  }else if(status==="rejected"){
-   html+=`<button class="btn gray small" onclick="changePaymentStatus('${p.id}','pending')">Set Pending</button>`;
-  }else if(status==="revoked"){
-   html+=`<button class="btn green small" onclick="changePaymentStatus('${p.id}','approved')">Restore</button>`;
-  }else{
-   html+=`<span class="approved">Approved</span>`;
-  }
-
-  html+="</td></tr>";
+   <td>${action}</td>
+  </tr>`;
  });
 
- html+=`</tbody></table></div>`;
+ html+="</tbody></table></div>";
  $("adminPayments").innerHTML=html;
-
- await loadAdminStudents();
 }
 
 async function changePaymentStatus(paymentId,newStatus){
  if(!isAdmin)return;
 
- const confirmText=newStatus==="approved"?"Approve this payment?":
-  newStatus==="rejected"?"Reject this payment?":
-  newStatus==="pending"?"Set this request to pending?":"Continue?";
+ const question=newStatus==="approved"?"Approve this payment?":
+  newStatus==="rejected"?"Reject this payment?":"Set this request to pending?";
 
- if(!confirm(confirmText))return;
+ if(!confirm(question))return;
 
- const {error}=await supabaseClient
-  .from("payments")
-  .update({status:newStatus})
-  .eq("id",paymentId);
+ const {error}=await supabaseClient.from("payments")
+  .update({status:newStatus}).eq("id",paymentId);
 
- if(error){
-  alert("Could not update: "+error.message);
-  return;
- }
+ if(error){alert("Could not update: "+error.message);return;}
 
+ alert("Payment status updated.");
  await loadAdminPayments();
 }
 
+/* STUDENT BATCH ACCESS ONLY */
 async function loadAdminStudents(){
- if(!isAdmin)return;
+ if(!isAdmin||!currentUser)return;
 
- const {data:profiles,error}=await supabaseClient
-  .from("profiles")
+ $("adminStudents").innerHTML="<p class='muted'>Loading students...</p>";
+
+ const {data:profiles,error}=await supabaseClient.from("profiles")
   .select("id,full_name,admission_no")
   .order("created_at",{ascending:false});
 
  if(error){
-  $("adminPayments").innerHTML+="<p class='message'>Student list error: "+esc(error.message)+"</p>";
+  $("adminStudents").innerHTML="<p class='message'>Could not load students: "+esc(error.message)+"</p>";
   return;
  }
 
- const {data:payments,payError}=await supabaseClient
-  .from("payments")
-  .select("student_id,status");
+ const {data:payments,error:payError}=await supabaseClient
+  .from("payments").select("student_id,status");
 
  if(payError){
-  $("adminPayments").innerHTML+="<p class='message'>Access status error: "+esc(payError.message)+"</p>";
+  $("adminStudents").innerHTML="<p class='message'>Could not load access status: "+esc(payError.message)+"</p>";
   return;
  }
 
@@ -795,34 +725,32 @@ async function loadAdminStudents(){
   if(p.status==="approved")access[p.student_id]=true;
  });
 
- let html=`
- <h3 style="margin:30px 0 12px">Student Batch Access</h3>
- <div class="tablewrap">
- <table>
+ if(!profiles||profiles.length===0){
+  $("adminStudents").innerHTML="<div class='panel'>No students found.</div>";
+  return;
+ }
+
+ let html=`<div class="tablewrap"><table>
  <thead><tr>
- <th>Student Name</th>
- <th>Admission Number</th>
- <th>Batch Access</th>
- <th>Action</th>
+ <th>Student Name</th><th>Admission Number</th>
+ <th>Batch Access</th><th>Action</th>
  </tr></thead><tbody>`;
 
- (profiles||[]).forEach(p=>{
+ profiles.forEach(p=>{
   const active=!!access[p.id];
   html+=`<tr>
    <td>${esc(p.full_name||"Name unavailable")}</td>
    <td>${esc(p.admission_no||"Unavailable")}</td>
    <td><span class="${active?'approved':'rejected'}">${active?'ACTIVE':'REMOVED / LOCKED'}</span></td>
-   <td>
-    ${active?
-     `<button class="btn red small" onclick="setStudentAccess('${p.id}',false)">Remove Access</button>`:
-     `<button class="btn green small" onclick="setStudentAccess('${p.id}',true)">Restore Access</button>`
-    }
-   </td>
+   <td>${active?
+    `<button class="btn red small" onclick="setStudentAccess('${p.id}',false)">Remove Access</button>`:
+    `<button class="btn green small" onclick="setStudentAccess('${p.id}',true)">Restore Access</button>`
+   }</td>
   </tr>`;
  });
 
- html+=`</tbody></table></div>`;
- $("adminPayments").innerHTML+=html;
+ html+="</tbody></table></div>";
+ $("adminStudents").innerHTML=html;
 }
 
 async function setStudentAccess(studentId,restore){
@@ -830,51 +758,36 @@ async function setStudentAccess(studentId,restore){
 
  if(restore){
   const {data:revoked,error:findError}=await supabaseClient
-   .from("payments")
-   .select("id")
-   .eq("student_id",studentId)
-   .eq("status","revoked")
-   .order("created_at",{ascending:false})
-   .limit(1);
+   .from("payments").select("id")
+   .eq("student_id",studentId).eq("status","revoked")
+   .order("created_at",{ascending:false}).limit(1);
 
-  if(findError){
-   alert(findError.message);
-   return;
-  }
-
+  if(findError){alert(findError.message);return;}
   if(!revoked||!revoked.length){
-   alert("No revoked payment record found to restore. Approve a valid payment request instead.");
+   alert("No revoked payment record found. Approve a valid payment request instead.");
    return;
   }
 
   if(!confirm("Restore this student's batch access?"))return;
 
-  const {error}=await supabaseClient
-   .from("payments")
-   .update({status:"approved"})
-   .eq("id",revoked[0].id);
+  const {error}=await supabaseClient.from("payments")
+   .update({status:"approved"}).eq("id",revoked[0].id);
 
-  if(error){
-   alert("Restore failed: "+error.message);
-   return;
-  }
+  if(error){alert("Restore failed: "+error.message);return;}
+
  }else{
   if(!confirm("Remove this student's batch access?"))return;
 
-  const {error}=await supabaseClient
-   .from("payments")
+  const {error}=await supabaseClient.from("payments")
    .update({status:"revoked"})
    .eq("student_id",studentId)
    .eq("status","approved");
 
-  if(error){
-   alert("Remove failed: "+error.message);
-   return;
-  }
+  if(error){alert("Remove failed: "+error.message);return;}
  }
 
  alert(restore?"Batch access restored.":"Batch access removed.");
- await loadAdminPayments();
+ await loadAdminStudents();
 }
 
 function copyUPI(){
@@ -885,8 +798,8 @@ function copyUPI(){
 
 function openUPI(){
  const url="upi://pay?pa="+encodeURIComponent(PAYMENT_UPI_ID)+
-  "&pn="+encodeURIComponent(PAYMENT_NAME)+
-  "&am=299&cu=INR&tn="+encodeURIComponent("TopperNova Class 10 Batch");
+ "&pn="+encodeURIComponent(PAYMENT_NAME)+
+ "&am=299&cu=INR&tn="+encodeURIComponent("TopperNova Class 10 Batch");
  location.href=url;
 }
 
@@ -910,10 +823,8 @@ async function init(){
   return;
  }
 
- const session=data.session;
-
- if(session&&session.user){
-  await loadDashboard(session.user);
+ if(data.session&&data.session.user){
+  await loadDashboard(data.session.user);
  }else{
   showHome();
  }
