@@ -3,38 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TopperNova | Class 10 Learning Platform</title>
-<meta name="description" content="TopperNova Class 10 complete learning batch with video lectures and study resources.">
+<title>TopperNova - Class 10 Learning</title>
+<meta name="description" content="TopperNova Class 10 online learning platform.">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#070b18;color:#fff}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#0d152a;border-bottom:1px solid #202d4b}
-.logo{font-size:27px;font-weight:800;color:#60a5fa}
-nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at top,#19386d,#0a1022 65%)}
-.tag{color:#60a5fa;font-size:13px;letter-spacing:2px;font-weight:bold}
-.hero h1{font-size:48px;margin:20px 0}
+body{font-family:Arial,sans-serif;background:#070b18;color:white}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#0d152a;border-bottom:1px solid #263a5e;position:sticky;top:0;z-index:5}
+.logo{font-size:26px;font-weight:bold;color:#60a5fa}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#60a5fa}
+.hero{text-align:center;padding:80px 20px;background:radial-gradient(circle at top,#19386d,#0a1022 70%)}
+.tag{color:#60a5fa;letter-spacing:2px;font-size:13px;font-weight:bold}
+.hero h1{font-size:46px;margin:20px 0}
 .hero h1 span{color:#60a5fa}
-.hero p{color:#bdc9dc;line-height:1.7;max-width:550px;margin:auto}
-.btn{display:inline-block;margin-top:25px;padding:15px 30px;background:#3b82f6;color:white;text-decoration:none;border-radius:10px;font-weight:bold}
-section{padding:65px 7%;text-align:center}
+.hero p{color:#bdc9dc;line-height:1.7}
+.btn{display:inline-block;background:#3b82f6;color:white;padding:14px 25px;border:0;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:18px}
+section{padding:55px 7%;text-align:center;scroll-margin-top:85px}
 .heading{font-size:30px;margin-bottom:12px}
-.sub{color:#9eabc3;margin-bottom:35px}
-.course{max-width:500px;margin:auto;padding:32px;background:linear-gradient(145deg,#142342,#0e172d);border:1px solid #29436e;border-radius:20px;text-align:left}
-.course h3{font-size:24px;margin-bottom:12px}
-.course p{color:#b6c4da;line-height:1.7}
-.price{font-size:40px;color:#60a5fa;font-weight:bold;margin:20px 0}
-.features{margin-top:20px;line-height:2;color:#d8e2f2}
+.sub{color:#9eabc3;margin-bottom:28px}
+.account{max-width:450px;margin:auto;background:#121e38;padding:28px;border:1px solid #29436e;border-radius:18px}
+input{width:100%;padding:13px;margin:9px 0;background:#080f20;border:1px solid #34486a;border-radius:8px;color:white}
+.switch{background:#263a5e;color:white;padding:11px 18px;border:0;border-radius:8px;margin:5px;cursor:pointer}
+.course{max-width:500px;margin:auto;padding:30px;background:linear-gradient(145deg,#142342,#0e172d);border:1px solid #29436e;border-radius:18px;text-align:left}
+.course p{color:#bdc9dc;line-height:1.7}
+.price{font-size:40px;color:#60a5fa;font-weight:bold;margin:18px 0}
+.features{line-height:2;color:#d8e2f2;margin-top:15px}
 .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px}
 .subject{background:#121e38;padding:22px;border:1px solid #263a5e;border-radius:13px}
-.subject h3{font-size:17px}
 .about{color:#bac8dc;line-height:1.8;max-width:650px;margin:auto}
-footer{text-align:center;padding:30px;background:#0d152a;color:#8998b2}
+footer{text-align:center;padding:28px;background:#0d152a;color:#8998b2}
 @media(max-width:600px){
-.hero h1{font-size:35px}
-nav a{margin-left:10px;font-size:12px}
+header{padding:16px 4%;flex-wrap:wrap;gap:14px}
 .logo{font-size:22px}
+nav{gap:12px;flex-wrap:wrap}
+nav a{font-size:12px}
+.hero h1{font-size:35px}
 }
 </style>
 </head>
@@ -46,31 +51,44 @@ nav a{margin-left:10px;font-size:12px}
 <a href="#course">Course</a>
 <a href="#subjects">Subjects</a>
 <a href="#about">About</a>
+<a href="#auth">Account</a>
 </nav>
 </header>
 
 <div class="hero">
 <div class="tag">WELCOME TO TOPPERNOVA</div>
 <h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
-<p>Your Class 10 journey starts here. Learn with structured video lectures and study resources.</p>
+<p>Your Class 10 journey starts here.<br>Learn with structured video lectures and study resources.</p>
 <a href="#course" class="btn">Explore Course →</a>
 </div>
 
+<section id="auth">
+<h2 class="heading">Student Account</h2>
+<p class="sub">Sign up or login to your learning account.</p>
+<div class="account">
+<h2 style="color:#60a5fa">Welcome Student!</h2>
+<button class="switch" onclick="signup()">Sign Up</button>
+<button class="switch" onclick="login()">Login</button>
+<div id="formArea"></div>
+</div>
+</section>
+
 <section id="course">
 <h2 class="heading">Our Premium Course</h2>
-<p class="sub">Everything you need for Class 10 learning.</p>
+<p class="sub">Your complete Class 10 learning program.</p>
 <div class="course">
-<h3>Class 10 Complete Batch</h3>
+<h2>Class 10 Complete Batch</h2>
 <p>Complete learning program with video lectures and study resources.</p>
 <div class="price">₹299</div>
 <p>One-time payment · Permanent access planned</p>
 <div class="features">
-✓ Video lectures<br>
-✓ Subject-wise learning<br>
-✓ Study resources<br>
-✓ Learn at your own pace
+✓ Video Lectures<br>
+✓ Maths, Science and SST<br>
+✓ English and Hindi<br>
+✓ Information Technology<br>
+✓ Study Resources
 </div>
-<a href="#course" class="btn">Enrollment Opening Soon</a>
+<a href="#auth" class="btn">Login to Purchase</a>
 </div>
 </section>
 
@@ -78,12 +96,12 @@ nav a{margin-left:10px;font-size:12px}
 <h2 class="heading">Subjects We Cover</h2>
 <p class="sub">Learn all major Class 10 subjects.</p>
 <div class="subjects">
-<div class="subject"><h3>📐 Maths</h3></div>
-<div class="subject"><h3>🔬 Science</h3></div>
-<div class="subject"><h3>🌍 SST</h3></div>
-<div class="subject"><h3>📖 English</h3></div>
-<div class="subject"><h3>✍️ Hindi</h3></div>
-<div class="subject"><h3>💻 IT</h3></div>
+<div class="subject">📐 Maths</div>
+<div class="subject">🔬 Science</div>
+<div class="subject">🌍 SST</div>
+<div class="subject">📖 English</div>
+<div class="subject">✍️ Hindi</div>
+<div class="subject">💻 IT</div>
 </div>
 </section>
 
@@ -92,37 +110,27 @@ nav a{margin-left:10px;font-size:12px}
 <p class="about">TopperNova is a learning platform designed to make Class 10 studies simple and accessible. Our goal is to help students learn with confidence.</p>
 </section>
 
-<footer>
-© 2026 TopperNova. All rights reserved.
-</footer>
-  <div id="auth" style="max-width:420px;margin:40px auto;padding:25px;background:#121e38;border:1px solid #29436e;border-radius:18px;text-align:center;color:white;font-family:Arial">
-<h2 style="color:#60a5fa">Student Account</h2>
-<p style="color:#bdc9dc;margin:15px 0">Create your TopperNova account or login.</p>
-
-<button onclick="showSignup()" style="padding:12px;background:#3b82f6;color:white;border:0;border-radius:8px;margin:5px">Sign Up</button>
-<button onclick="showLogin()" style="padding:12px;background:#263a5e;color:white;border:0;border-radius:8px;margin:5px">Login</button>
-
-<div id="authForm" style="margin-top:20px"></div>
-</div>
+<footer>© 2026 TopperNova. All rights reserved.</footer>
 
 <script>
-function showSignup(){
-document.getElementById("authForm").innerHTML=`
-<h3>Create Account</h3>
-<input placeholder="Your Name" style="width:100%;padding:12px;margin:10px 0">
-<input placeholder="Create Password" type="password" style="width:100%;padding:12px;margin:10px 0">
-<button style="padding:12px;background:#3b82f6;color:white;border:0;border-radius:8px">Create Account</button>
-<p style="color:#fbbf24;font-size:12px">Account registration will be activated soon.</p>`;
+function signup(){
+document.getElementById("formArea").innerHTML=`
+<h3 style="margin-top:20px">Create Your Account</h3>
+<input placeholder="Enter Your Name" id="studentName">
+<input type="password" placeholder="Create Password" id="studentPassword">
+<button class="btn" onclick="demoSignup()">Create Account</button>
+<p style="color:#fbbf24;font-size:12px;margin-top:12px">Registration system coming soon.</p>`;
 }
-function showLogin(){
-document.getElementById("authForm").innerHTML=`
-<h3>Student Login</h3>
-<input placeholder="Admission Number" style="width:100%;padding:12px;margin:10px 0">
-<input placeholder="Password" type="password" style="width:100%;padding:12px;margin:10px 0">
-<button style="padding:12px;background:#3b82f6;color:white;border:0;border-radius:8px">Login</button>
-<p style="color:#fbbf24;font-size:12px">Login will be activated soon.</p>`;
+function login(){
+document.getElementById("formArea").innerHTML=`
+<h3 style="margin-top:20px">Student Login</h3>
+<input placeholder="Admission Number">
+<input type="password" placeholder="Password">
+<button class="btn" onclick="alert('Login system coming soon!')">Login</button>`;
+}
+function demoSignup(){
+alert("Registration system is not active yet. Secure account setup is coming soon!");
 }
 </script>
-</body>
 </body>
 </html>
