@@ -8,139 +8,359 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#070b18;color:white}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#0d152a;border-bottom:1px solid #263a5e;position:sticky;top:0;z-index:5}
-.logo{font-size:26px;font-weight:bold;color:#60a5fa}
-nav{display:flex;gap:18px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:14px}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:#070b18;
+  color:#fff;
+  line-height:1.6;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 7%;
+  background:#0c1428;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #202c49;
+}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
 nav a:hover{color:#60a5fa}
-.hero{text-align:center;padding:80px 20px;background:radial-gradient(circle at top,#19386d,#0a1022 70%)}
-.tag{color:#60a5fa;letter-spacing:2px;font-size:13px;font-weight:bold}
-.hero h1{font-size:46px;margin:20px 0}
-.hero h1 span{color:#60a5fa}
-.hero p{color:#bdc9dc;line-height:1.7}
-.btn{display:inline-block;background:#3b82f6;color:white;padding:14px 25px;border:0;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:18px}
-section{padding:55px 7%;text-align:center;scroll-margin-top:85px}
-.heading{font-size:30px;margin-bottom:12px}
-.sub{color:#9eabc3;margin-bottom:28px}
-.account{max-width:450px;margin:auto;background:#121e38;padding:28px;border:1px solid #29436e;border-radius:18px}
-input{width:100%;padding:13px;margin:9px 0;background:#080f20;border:1px solid #34486a;border-radius:8px;color:white}
-.switch{background:#263a5e;color:white;padding:11px 18px;border:0;border-radius:8px;margin:5px;cursor:pointer}
-.course{max-width:500px;margin:auto;padding:30px;background:linear-gradient(145deg,#142342,#0e172d);border:1px solid #29436e;border-radius:18px;text-align:left}
-.course p{color:#bdc9dc;line-height:1.7}
-.price{font-size:40px;color:#60a5fa;font-weight:bold;margin:18px 0}
-.features{line-height:2;color:#d8e2f2;margin-top:15px}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px}
-.subject{background:#121e38;padding:22px;border:1px solid #263a5e;border-radius:13px}
-.about{color:#bac8dc;line-height:1.8;max-width:650px;margin:auto}
-footer{text-align:center;padding:28px;background:#0d152a;color:#8998b2}
-@media(max-width:600px){
-header{padding:16px 4%;flex-wrap:wrap;gap:14px}
-.logo{font-size:22px}
-nav{gap:12px;flex-wrap:wrap}
-nav a{font-size:12px}
-.hero h1{font-size:35px}
+section{padding:65px 8%;text-align:center}
+.hero{
+  padding:100px 8%;
+  background:linear-gradient(135deg,#101d3b,#07101f);
 }
-  * {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-  user-select: none;
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{color:#c5cee0;margin-bottom:25px}
+h2{font-size:30px;margin-bottom:25px}
+p{color:#c5cee0}
+.btn{
+  display:inline-block;
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:12px 23px;
+  border-radius:8px;
+  cursor:pointer;
+  text-decoration:none;
+  font-size:15px;
+  margin:7px;
 }
-
-input, textarea {
-  -webkit-user-select: text;
-  user-select: text;
+.btn:hover{background:#1d4ed8}
+.btn.secondary{background:#26344f}
+.account,.course{
+  max-width:650px;
+  margin:auto;
+  padding:28px;
+  background:#101a30;
+  border:1px solid #263653;
+  border-radius:15px;
+}
+input{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:12px 0;
+  border-radius:8px;
+  border:1px solid #354765;
+  background:#080f20;
+  color:white;
+  font-size:15px;
+}
+input:focus{outline:2px solid #3b82f6}
+.form-message{margin-top:15px;font-size:14px}
+.course h3{font-size:23px;margin-bottom:8px}
+.price{font-size:27px;color:#60a5fa;font-weight:bold;margin:12px}
+.features{margin:18px 0;line-height:2}
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:15px;
+  max-width:800px;
+  margin:auto;
+}
+.subject{
+  background:#101a30;
+  border:1px solid #263653;
+  padding:22px 10px;
+  border-radius:10px;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#0c1428;
+  color:#9ca3af;
+}
+#studentStatus{margin-top:20px}
+@media(max-width:650px){
+  header{padding:15px 4%;flex-wrap:wrap;gap:12px}
+  nav{gap:12px;flex-wrap:wrap}
+  nav a{font-size:12px}
+  .hero h1{font-size:32px}
+  section{padding:50px 5%}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="logo">TopperNova.</div>
-<nav>
-<a href="#course">Course</a>
-<a href="#subjects">Subjects</a>
-<a href="#about">About</a>
-<a href="#auth">Account</a>
-</nav>
+  <div class="logo">TopperNova</div>
+  <nav>
+    <a href="#course">Course</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#about">About</a>
+    <a href="#auth">Account</a>
+  </nav>
 </header>
 
-<div class="hero">
-<div class="tag">WELCOME TO TOPPERNOVA</div>
-<h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
-<p>Your Class 10 journey starts here.<br>Learn with structured video lectures and study resources.</p>
-<a href="#course" class="btn">Explore Course →</a>
-</div>
+<section class="hero">
+  <h1>Learn Today. Lead Tomorrow.</h1>
+  <p>Your journey to better marks starts with TopperNova.</p>
+  <a class="btn" href="#course">Explore Course</a>
+</section>
 
 <section id="auth">
-<h2 class="heading">Student Account</h2>
-<p class="sub">Sign up or login to your learning account.</p>
-<div class="account">
-<h2 style="color:#60a5fa">Welcome Student!</h2>
-<button class="switch" onclick="signup()">Sign Up</button>
-<button class="switch" onclick="login()">Login</button>
-<div id="formArea"></div>
-</div>
+  <h2>Student Account</h2>
+  <div class="account">
+    <div id="formArea">
+      <p>Create your student account or log in.</p>
+      <button class="btn" onclick="showSignup()">Create Account</button>
+      <button class="btn secondary" onclick="showLogin()">Student Login</button>
+    </div>
+    <div id="studentStatus"></div>
+  </div>
 </section>
 
 <section id="course">
-<h2 class="heading">Our Premium Course</h2>
-<p class="sub">Your complete Class 10 learning program.</p>
-<div class="course">
-<h2>Class 10 Complete Batch</h2>
-<p>Complete learning program with video lectures and study resources.</p>
-<div class="price">₹299</div>
-<p>One-time payment · Permanent access planned</p>
-<div class="features">
-✓ Video Lectures<br>
-✓ Maths, Science and SST<br>
-✓ English and Hindi<br>
-✓ Information Technology<br>
-✓ Study Resources
-</div>
-<a href="#auth" class="btn">Login to Purchase</a>
-</div>
+  <h2>Our Course</h2>
+  <div class="course">
+    <h3>Class 10 Complete Batch</h3>
+    <div class="price">₹299</div>
+    <div class="features">
+      Video Lectures<br>
+      Maths, Science and SST<br>
+      English and Hindi<br>
+      Information Technology<br>
+      Study Resources
+    </div>
+    <button class="btn" onclick="purchaseMessage()">Purchase Batch</button>
+    <p id="purchaseMessage" class="form-message"></p>
+  </div>
 </section>
 
 <section id="subjects">
-<h2 class="heading">Subjects We Cover</h2>
-<p class="sub">Learn all major Class 10 subjects.</p>
-<div class="subjects">
-<div class="subject">📐 Maths</div>
-<div class="subject">🔬 Science</div>
-<div class="subject">🌍 SST</div>
-<div class="subject">📖 English</div>
-<div class="subject">✍️ Hindi</div>
-<div class="subject">💻 IT</div>
-</div>
+  <h2>Subjects</h2>
+  <div class="subjects">
+    <div class="subject">Mathematics</div>
+    <div class="subject">Science</div>
+    <div class="subject">Social Science</div>
+    <div class="subject">English</div>
+    <div class="subject">Hindi</div>
+    <div class="subject">Information Technology</div>
+  </div>
 </section>
 
 <section id="about">
-<h2 class="heading">About TopperNova</h2>
-<p class="about">TopperNova is a learning platform designed to make Class 10 studies simple and accessible. Our goal is to help students learn with confidence.</p>
+  <h2>About TopperNova</h2>
+  <p>TopperNova is a learning platform designed to help students learn and grow.</p>
 </section>
 
-<footer>© 2026 TopperNova. All rights reserved.</footer>
+<footer>
+  © 2026 TopperNova. All rights reserved.
+</footer>
+
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-function signup(){
-document.getElementById("formArea").innerHTML=`
-<h3 style="margin-top:20px">Create Your Account</h3>
-<input placeholder="Enter Your Name" id="studentName">
-<input type="password" placeholder="Create Password" id="studentPassword">
-<button class="btn" onclick="demoSignup()">Create Account</button>
-<p style="color:#fbbf24;font-size:12px;margin-top:12px">Registration system coming soon.</p>`;
+// STEP 1: Add your Supabase Project URL and Publishable Key here.
+const PROJECT_URL = "https://dmfxmoyehkwrumzdorzr.supabase.co/rest/v1/";
+const PUBLISHABLE_KEY = "sb_publishable_IDL2wnMXsVPER-OO2VEyQQ_hlyMyL2K";
+
+const supabaseClient = window.supabase.createClient(
+  PROJECT_URL,
+  PUBLISHABLE_KEY
+);
+
+const formArea = document.getElementById("formArea");
+const studentStatus = document.getElementById("studentStatus");
+
+function showMessage(message, color="#fbbf24"){
+  const box = document.getElementById("formMessage");
+  if(box){
+    box.textContent = message;
+    box.style.color = color;
+  }
 }
-function login(){
-document.getElementById("formArea").innerHTML=`
-<h3 style="margin-top:20px">Student Login</h3>
-<input placeholder="Admission Number">
-<input type="password" placeholder="Password">
-<button class="btn" onclick="alert('Login system coming soon!')">Login</button>`;
+
+function showSignup(){
+  formArea.innerHTML = `
+    <h3>Create Your Account</h3>
+    <input id="studentName" type="text" placeholder="Enter Your Full Name" required>
+    <input id="studentEmail" type="email" placeholder="Enter Your Email" required>
+    <input id="studentPassword" type="password" placeholder="Create Password (minimum 6 characters)" required>
+    <button class="btn" onclick="handleSignup()">Create Account</button>
+    <button class="btn secondary" onclick="showLogin()">Already have an account? Login</button>
+    <p id="formMessage" class="form-message"></p>
+  `;
 }
-function demoSignup(){
-alert("Registration system is not active yet. Secure account setup is coming soon!");
+
+function showLogin(){
+  formArea.innerHTML = `
+    <h3>Student Login</h3>
+    <input id="loginEmail" type="email" placeholder="Enter Your Email" required>
+    <input id="loginPassword" type="password" placeholder="Enter Your Password" required>
+    <button class="btn" onclick="handleLogin()">Login</button>
+    <button class="btn secondary" onclick="showSignup()">Create New Account</button>
+    <p id="formMessage" class="form-message"></p>
+  `;
 }
+
+async function handleSignup(){
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+
+  if(!name || !email || !password){
+    showMessage("Please fill all fields.");
+    return;
+  }
+
+  if(password.length < 6){
+    showMessage("Password must be at least 6 characters.");
+    return;
+  }
+
+  showMessage("Creating your account...");
+
+  const {data, error} = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {full_name: name}
+    }
+  });
+
+  if(error){
+    showMessage(error.message, "#f87171");
+    return;
+  }
+
+  if(data.session){
+    await loadStudentProfile();
+  }else{
+    formArea.innerHTML = `
+      <h3>Account Created!</h3>
+      <p class="form-message">
+        Please check your email and confirm your account.
+        After confirmation, log in using your email and password.
+      </p>
+      <button class="btn" onclick="showLogin()">Go to Login</button>
+    `;
+  }
+}
+
+async function handleLogin(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if(!email || !password){
+    showMessage("Please enter email and password.");
+    return;
+  }
+
+  showMessage("Logging in...");
+
+  const {error} = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if(error){
+    showMessage(error.message, "#f87171");
+    return;
+  }
+
+  await loadStudentProfile();
+}
+
+async function loadStudentProfile(){
+  const {data:{user}, error: userError} =
+    await supabaseClient.auth.getUser();
+
+  if(userError || !user){
+    showLogin();
+    return;
+  }
+
+  const {data:profile, error} = await supabaseClient
+    .from("profiles")
+    .select("full_name, admission_no")
+    .eq("id", user.id)
+    .single();
+
+  if(error){
+    studentStatus.textContent =
+      "Logged in, but profile could not be loaded. Please try again.";
+    return;
+  }
+
+  formArea.innerHTML = `
+    <h3>Welcome to TopperNova!</h3>
+    <p>Your account is active.</p>
+    <button class="btn secondary" onclick="handleLogout()">Logout</button>
+  `;
+
+  studentStatus.innerHTML = `
+    <p id="studentNameDisplay"></p>
+    <p id="admissionDisplay"></p>
+  `;
+
+  document.getElementById("studentNameDisplay").textContent =
+    "Student Name: " + (profile.full_name || "Student");
+
+  document.getElementById("admissionDisplay").textContent =
+    "Admission Number: " + profile.admission_no;
+}
+
+async function handleLogout(){
+  const {error} = await supabaseClient.auth.signOut();
+
+  if(error){
+    studentStatus.textContent = error.message;
+    return;
+  }
+
+  studentStatus.textContent = "";
+  formArea.innerHTML = `
+    <p>You have logged out.</p>
+    <button class="btn" onclick="showSignup()">Create Account</button>
+    <button class="btn secondary" onclick="showLogin()">Student Login</button>
+  `;
+}
+
+function purchaseMessage(){
+  document.getElementById("purchaseMessage").textContent =
+    "Secure payment setup is coming next. Your course is not unlocked yet.";
+}
+
+// Check whether a student is already logged in.
+async function checkExistingSession(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+
+  if(session){
+    await loadStudentProfile();
+  }
+}
+
+checkExistingSession();
 </script>
+
 </body>
 </html>
