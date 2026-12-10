@@ -95,5 +95,34 @@ nav a{margin-left:10px;font-size:12px}
 <footer>
 © 2026 TopperNova. All rights reserved.
 </footer>
+  <div id="auth" style="max-width:420px;margin:40px auto;padding:25px;background:#121e38;border:1px solid #29436e;border-radius:18px;text-align:center;color:white;font-family:Arial">
+<h2 style="color:#60a5fa">Student Account</h2>
+<p style="color:#bdc9dc;margin:15px 0">Create your TopperNova account or login.</p>
+
+<button onclick="showSignup()" style="padding:12px;background:#3b82f6;color:white;border:0;border-radius:8px;margin:5px">Sign Up</button>
+<button onclick="showLogin()" style="padding:12px;background:#263a5e;color:white;border:0;border-radius:8px;margin:5px">Login</button>
+
+<div id="authForm" style="margin-top:20px"></div>
+</div>
+
+<script>
+function showSignup(){
+document.getElementById("authForm").innerHTML=`
+<h3>Create Account</h3>
+<input placeholder="Your Name" style="width:100%;padding:12px;margin:10px 0">
+<input placeholder="Create Password" type="password" style="width:100%;padding:12px;margin:10px 0">
+<button style="padding:12px;background:#3b82f6;color:white;border:0;border-radius:8px">Create Account</button>
+<p style="color:#fbbf24;font-size:12px">Account registration will be activated soon.</p>`;
+}
+function showLogin(){
+document.getElementById("authForm").innerHTML=`
+<h3>Student Login</h3>
+<input placeholder="Admission Number" style="width:100%;padding:12px;margin:10px 0">
+<input placeholder="Password" type="password" style="width:100%;padding:12px;margin:10px 0">
+<button style="padding:12px;background:#3b82f6;color:white;border:0;border-radius:8px">Login</button>
+<p style="color:#fbbf24;font-size:12px">Login will be activated soon.</p>`;
+}
+</script>
+</body>
 </body>
 </html>
